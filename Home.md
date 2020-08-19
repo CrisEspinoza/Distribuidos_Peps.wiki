@@ -11,5 +11,3 @@
       * 2
 
 ## Problema
-
-## Herramientas
