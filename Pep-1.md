@@ -45,7 +45,7 @@ La decisión de disponer el módulo de backend y la base de datos en contenedore
 | Características | ¿ Que significa? | ¿La arquitectura lo contiene? |
 | -------- | -------- | -------- | 
 | Disponibilidad de los recursos     |   Facilitar a los usuarios y aplicaciones acceder recursos   remotos de manera eficiente | a
-| Transparencia de la distribución  | Describe el hecho de esconder   | 
+| Transparencia de la distribución  | Describe el hecho de esconder procesos y recursos que estan fisicamente distribuidos en multiples computadores. Además, usuarios y aplicaciones solo visualizan un unico sistema.  | 
 | Apertura | | 
 | Escalabilidad Horizontal| |
 | Escabilidad Vertical | | 
@@ -80,7 +80,7 @@ En la figura 4 se puedeobservar que el script generado es similar al de una conf
 ![Flujo disminuye](https://i.imgur.com/yLmjhkm.png)
 *Figura 5: Configuración del flujo con disminución directa*
 La configuración del script presentado en la figura 5 se tienen inicialmente **'usr_count_init'** número de usuarios durante 30 segundos, pasados los 30 segundos el número de usuarios cae a **cero** para luego, en los 30 segundos siguientes subir progresivamente hasta **'usr_count_target'**. 
-- **Flujo creciente**: En el test de flujo creciente, el sistema recibe un número de consultas que están distribuidas en un intervalo de tiempo en específico, los usuarios van consultando al sistema poco a poco hasta llegar a un máximo de usuarios. El comportamiento de la llegada de usuarios al sistema, corresponde a una recta creciente, en donde cada 10 segundos el número de consultas crece con respecto al número anterior. 
+- **Flujo creciente**: En el test de flujo creciente, el sistema recibe un número de consultas que están distribuidas en un intervalo de tiempo en específico, los usuarios van consultando al sistema poco a poco hasta llegar a un máximo de usuarios. En donde cada 10 segundos el número de consultas crece con respecto al número anterior. 
 
 ![Flujo gradual](https://i.imgur.com/VwCBdzk.png)
 *Figura 6: Configuración del flujo con aumento gradual*
@@ -136,8 +136,13 @@ Los test descritos anteriormente son puestos a prueba en **4** ambientes distint
         - usr_count_target: 100
 
 ### Aplicación de los casos de prueba
-En la sección que aquí se detalla se presenta la aplicación de los tests definidos en las secciones anteriores en todas sus ambientes 
+En la sección que aquí se detalla se presenta la aplicación de los tests definidos en las secciones anteriores en todos los ambientes definidos.
 #### Solicitud de permiso
+Para el caso de la solicitud del permiso se configura el test para que el escenario lanzado corresponda a la solicitud de un usuario de un permiso en particular como se muestra en la figura 7.
+El escenario establece que cada usuario creado por el script genere una solicitud post con rut, nombre, address y reason definidos anteriormente en un archivo csv, para obtener un permiso válido de circulación.
+![Solicitud de permiso](https://i.imgur.com/0gFqfWh.png)
+
+*Figura 7: Escenario de solicitud de permiso*
 
 #### Verificación de un permiso
 explicacion...
