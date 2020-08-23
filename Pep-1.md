@@ -2,6 +2,13 @@
 
 ## Marco Teórico 
 
+A continuación se realizara una pequeña explicación de las tecnologías utilizadas.
+
+* Spring boot:
+* Vuejs:
+* Docker:
+* Artillery:
+
 ## Arquitectura
 ![Arquitectura](https://i.imgur.com/szZHqPH.png)
 ## Análisis
