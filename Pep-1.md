@@ -152,7 +152,7 @@ Los test descritos anteriormente son puestos a prueba en **4** ambientes distint
         - usr_count_target: 100
 
 ### Aplicación de los casos de prueba
-En la sección que aquí se detalla se presenta la aplicación de los tests definidos en las secciones anteriores en todos los ambientes definidos.
+En la sección que aquí se detalla se presenta la aplicación de los tests definidos en las secciones anteriores en todos los ambientes definidos. En la 
 #### Solicitud de permiso
 Para el caso de la solicitud del permiso se configura el test para que el escenario lanzado corresponda a la solicitud de un usuario de un permiso en particular como se muestra en la figura 7.
 El escenario establece que cada usuario creado por el script genere una solicitud post con rut, nombre, address y reason definidos anteriormente en un archivo csv, para obtener un permiso válido de circulación.
@@ -162,7 +162,11 @@ El escenario establece que cada usuario creado por el script genere una solicitu
 *Figura 7: Escenario de solicitud de permiso*
 
 #### Verificación de un permiso
-explicacion...
+El sistema consta además de una sección de verificación de un permiso, para tal caso el escenario se configura de una forma diferente, puesto que la solicitud que en este caso se genera es un get como se puede apreciar en la figura 8.
+
+
+*Figura 8: Escenario de verificación de permiso*
+
 ## Resultados
 ### Solicitud de permiso
 
