@@ -3,7 +3,7 @@
 ## Marco Teórico 
 
 ## Arquitectura
-
+![Arquitectura](https://ibb.co/HpnjW7y)
 ## Análisis
 
 ## Conclusión
