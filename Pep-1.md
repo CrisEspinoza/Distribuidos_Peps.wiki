@@ -3,7 +3,7 @@
 ## Marco Teórico 
 
 ## Arquitectura
-![Arquitectura](https://imgur.com/szZHqPH)
+![Arquitectura](https://i.imgur.com/szZHqPH.png)
 ## Análisis
 
 ## Conclusión
