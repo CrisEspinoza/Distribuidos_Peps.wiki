@@ -33,6 +33,7 @@ Dentro del sistema se posee una pagina principal en donde se pueden realizar dos
 
 ## Arquitectura
 ![Arquitectura](https://i.imgur.com/szZHqPH.png)
+
 La arquitectura propuesta e implementada, es algo simple. Consta de una máquina en la nube, configurada en GoogleCloud, dentro de la máquina existen 2 contenedores que comparten una red privada configurada en docker para la comunicación entre el módulo de backend y la base de datos. Además, el módulo de Frontend se despliega bajo un servicio de Apache 2. 
 Los puertos de comunicación entre servicios se explican en la figura anterior.
 La decisión de disponer el módulo de backend y la base de datos en contenedores Docker es tomada pensando en la posible necesidad de escalamiento del sistema, eventualmente podría ser más simple replicar y distribuir la carga del sistema.
@@ -61,6 +62,7 @@ Cada test se compone de dos partes, la configuración o **config** en el script 
 ![Ejemplo de script de artillery](https://i.imgur.com/NPWNvrY.png)
 
 *Figura 1: Ejemplo script artillery*
+
 Por ejemplo en la figura 3, que se quiere probar la url 'example.com' generando una solicitud get y luego post.
 
 Entonces, existen **4 test** que simulan la conexión de un grupo de usuarios de diferentes formas, que se diferencian en la sección  **config**, en los siguientes puntos se explican detallan cada uno de ellos:
@@ -71,28 +73,33 @@ La configuración en el script se describe como lo muestra la figura 2:
 ![Flujo constante](https://i.imgur.com/cetuuZC.png)
 
 *Figura 2: Configuración del flujo constante*
+
 En **'phases'** se describe el número de usuarios que consultarán al sistema un intervalo de tiempo determinado. En el caso que describe la figura 2, se tiene un número de usuarios **'usr_count'** en 60 segundos. Se determina una variable para dicho caso porque como se verá en el apartado siguiente, el número de usuarios cambia según el ambiente de carga que se quiere probar.
 
 - **Flujo con aumento**: El test de flujo con aumento inicia como una carga constante de usuarios pero en cierto instante  ***t*** sufre un aumento repentino y constante en el número de consultas por intervalo de tiempo. Similar al comportamiento de una función escalón *(véase en la figura 2)*
 
 ![Función escalón](https://upload.wikimedia.org/wikipedia/commons/c/c9/Heaviside.png =250x)
+
 *Figura 3: Función escalón*
 
 ![Flujo aumento](https://i.imgur.com/SRdcX2W.png)
 
 *Figura 4: Configuración del flujo con aumento directo*
+
 En la figura 4 se puedeobservar que el script generado es similar al de una configuración constante, pero tiene dos fases, donde los primeros 30 segundos se tienen **'usr_count_init'** usuarios pero luego, durante 30 segundos más sufre una subida repentina de usuarios a **'usr_count_up'** número de usuarios. 
 - **Flujo con disminución**: El caso del flujo con disminución, mantiene un comportamiento similar al anterior (Con aumento) pero con la diferencia de que en vez de sufrir una crecida abrupta de solicitudes, sufre una disminución súbita de consultas por segundo para luego subir progresivamente hasta cierto número de usuarios. 
 
 ![Flujo disminuye](https://i.imgur.com/yLmjhkm.png)
 
 *Figura 5: Configuración del flujo con disminución directa*
+
 La configuración del script presentado en la figura 5 se tienen inicialmente **'usr_count_init'** número de usuarios durante 30 segundos, pasados los 30 segundos el número de usuarios cae a **cero** para luego, en los 30 segundos siguientes subir progresivamente hasta **'usr_count_target'**. 
 - **Flujo creciente**: En el test de flujo creciente, el sistema recibe un número de consultas que están distribuidas en un intervalo de tiempo en específico, los usuarios van consultando al sistema poco a poco hasta llegar a un máximo de usuarios. En donde cada 10 segundos el número de consultas crece con respecto al número anterior. 
 
 ![Flujo gradual](https://i.imgur.com/VwCBdzk.png)
 
 *Figura 6: Configuración del flujo con aumento gradual*
+
 En el script de la figura 6 la prueba consta de 60 segundos, en donde el sistema aumenta progresivamente hasta llegar a **'usr_count_target'** usuarios consultando.
 #### Ambientes de prueba
 
