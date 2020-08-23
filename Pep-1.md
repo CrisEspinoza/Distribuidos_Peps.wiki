@@ -3,7 +3,7 @@
 ## Marco Teórico 
 
 ## Arquitectura
-![Arquitectura](https://ibb.co/HpnjW7y)
+![Arquitectura](https://i.ibb.co/prJSt2T/Arquitectura-Distri.png)
 ## Análisis
 
 ## Conclusión
