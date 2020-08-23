@@ -7,6 +7,7 @@ A continuación se realizara una pequeña explicación de las tecnologías utili
 * Spring boot:
 * React:
 * Docker:
+* Apache:
 * Artillery:
 
 ## Arquitectura
