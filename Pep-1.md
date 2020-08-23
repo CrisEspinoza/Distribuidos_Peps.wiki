@@ -40,11 +40,7 @@ La decisión de disponer el módulo de backend y la base de datos en contenedore
 
 ## Análisis
 
-#### Funcionalidad de creación de un permiso
-
-##### Desde la mirada de un sistema distribuido
-
-
+### Desde la mirada de un sistema distribuido
 
 | Características | ¿ Que significa? | ¿La arquitectura lo contiene? |
 | -------- | -------- | -------- | 
@@ -55,17 +51,14 @@ La decisión de disponer el módulo de backend y la base de datos en contenedore
 | Escabilidad Vertical | | 
 
 
-
-
-#### Test de esfuerzo
+### Rendimiento
 El sistema ha sido sometido a diferentes tests de esfuerzo pasando por diferentes escenarios posibles en un sistema real. En los puntos siguientes se explican y se detallan cada uno de ellos. 
 
 #### Descripción de los test
 Los test que se desarrollaron para probar el rendimiento del sistema estan relacionados con el número de usuarios concurrentes, las respuestas por segundo, el tiempo de respuesta y otras mediciones desarrolladas con scripts .yml con notaciones específicas para ser procesados y ejecutados en el software Artillery.
-Existen **4 test** que simulan la conexión de un grupo de usuarios de diferentes formas, las configuraciones de los script varían en puntos 
+Existen **4 test** que simulan la conexión de un grupo de usuarios de diferentes formas:
 
 - **Flujo Constante:** El test de flujo constante simula la llegada de un número de usuarios que no cambia con el tiempo. Es decir, en un intervalo de tiempo determinado se estarán realizando el mismo número de consultas.
-
 
 - **Flujo con aumento**: El test de flujo con aumento inicia como una carga constante de usuarios pero en cierto instante  ***t*** sufre un aumento repentino y constante en el número de consultas por intervalo de tiempo. Similar al comportamiento de una función escalón *(véase en la figura 2)*
 ![Función escalón](https://upload.wikimedia.org/wikipedia/commons/c/c9/Heaviside.png =250x)
@@ -73,54 +66,21 @@ Existen **4 test** que simulan la conexión de un grupo de usuarios de diferente
 - **Flujo con disminución**: El caso del flujo con disminución, mantiene un comportamiento similar al anterior (Con aumento) pero con la diferencia de que en vez de sufrir una crecida abrupta de solicitudes, sufre una disminución súbita de consultas por segundo. 
 - **Flujo creciente**: En el test de flujo creciente, el sistema recibe un número de consultas que están distribuidas en un intervalo de tiempo en específico, los usuarios van consultando al sistema poco a poco hasta llegar a un máximo de usuarios. El comportamiento de la llegada de usuarios al sistema, corresponde a una recta creciente, en donde cada 10 segundos el número de consultas crece con respecto al número anterior. 
 
-#### Casos de prueba
+#### Ambientes de prueba
 
-Los test anteriores son puestos a prueba en **3** ambientes distintos, que se diferencian en el nivel de carga a la que someten al sistema en cada uno de los test descritos en el apartado anterior. Los casos de prueba se describen en los siguientes puntos:
+Los test anteriores son puestos a prueba en **3** ambientes distintos, que se diferencian en el nivel de carga a la que someten al sistema en cada uno de los test descritos en el apartado anterior. Los ambientes de prueba se describen en los siguientes puntos:
 
-- ***Bajo***: 
-- ***Medio***: 
-- ***Alto***: 
+- **Bajo**: Considera 
+- **Medio**: 
+- **Alto**: 
 
-#### Funcionalidad de validación de un permiso
+### Aplicación de los casos de prueba
+#### Solicitud de permiso
+#### Verificación de un permiso
 
-##### Desde la mirada de un sistema distribuido
-
-
-
-| Características | ¿ Que significa? | ¿La arquitectura lo contiene? |
-| -------- | -------- | -------- | 
-| Poner recursos a disposición     |      |      |
-| Transparencia de la distribución  | | 
-| Apertura | | 
-| Escalabilidad Horizontal| |
-| Escabilidad Vertical | | 
+## Resultados
 
 
-
-
-#### Test de esfuerzo
-El sistema ha sido sometido a diferentes tests de esfuerzo pasando por diferentes escenarios posibles en un sistema real. En los puntos siguientes se explican y se detallan cada uno de ellos. 
-
-#### Descripción de los test
-Los test que se desarrollaron para probar el rendimiento del sistema estan relacionados con el número de usuarios concurrentes, las respuestas por segundo, el tiempo de respuesta y otras mediciones desarrolladas con scripts .yml con notaciones específicas para ser procesados y ejecutados en el software Artillery.
-Existen **4 test** que simulan la conexión de un grupo de usuarios de diferentes formas, las configuraciones de los script varían en puntos 
-
-- **Flujo Constante:** El test de flujo constante simula la llegada de un número de usuarios que no cambia con el tiempo. Es decir, en un intervalo de tiempo determinado se estarán realizando el mismo número de consultas.
-
-
-- **Flujo con aumento**: El test de flujo con aumento inicia como una carga constante de usuarios pero en cierto instante  ***t*** sufre un aumento repentino y constante en el número de consultas por intervalo de tiempo. Similar al comportamiento de una función escalón *(véase en la figura 2)*
-![Función escalón](https://upload.wikimedia.org/wikipedia/commons/c/c9/Heaviside.png =250x)
-*Figura 2: Función escalón*
-- **Flujo con disminución**: El caso del flujo con disminución, mantiene un comportamiento similar al anterior (Con aumento) pero con la diferencia de que en vez de sufrir una crecida abrupta de solicitudes, sufre una disminución súbita de consultas por segundo. 
-- **Flujo creciente**: En el test de flujo creciente, el sistema recibe un número de consultas que están distribuidas en un intervalo de tiempo en específico, los usuarios van consultando al sistema poco a poco hasta llegar a un máximo de usuarios. El comportamiento de la llegada de usuarios al sistema, corresponde a una recta creciente, en donde cada 10 segundos el número de consultas crece con respecto al número anterior. 
-
-#### Casos de prueba
-
-Los test anteriores son puestos a prueba en **3** ambientes distintos, que se diferencian en el nivel de carga a la que someten al sistema en cada uno de los test descritos en el apartado anterior. Los casos de prueba se describen en los siguientes puntos:
-
-- ***Bajo***: 
-- ***Medio***: 
-- ***Alto***: 
 
 ## Conclusión
 
