@@ -5,7 +5,7 @@
 A continuación se realizara una pequeña explicación de las tecnologías utilizadas.
 
 * Spring boot:
-* Vuejs:
+* React:
 * Docker:
 * Artillery:
 
