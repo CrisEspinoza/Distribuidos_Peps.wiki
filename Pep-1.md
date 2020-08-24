@@ -10,12 +10,14 @@
 
 ## Sistema
 
-Es un sistema que simula a una institución federal de un pais en especifico, la cual esta encargada de dar y verificar permisos a los ciudadanos para realizar distinas actividades dentro de un contexto de pandemia, por ejemplo la actual pandemia que se vive en Chil, con nombre Covid-19. [6]
+Es un sistema que simula a una institución federal de un pais en especifico, la cual esta encargada de dar y verificar permisos a los ciudadanos para realizar distinas actividades dentro de un contexto de pandemia, por ejemplo la actual pandemia que se vive en Chile, con nombre Covid-19. [6]
 
 Dentro del sistema se posee una pagina principal en donde se pueden realizar dos acciones por parte de los usuarios, las cuales son
 
 * Creación de un permiso: Esta acción representa la solicitud de un permiso mediante una serie de datos ingresados por parte del usuario (Rut, nombre y dirección de la persona y por último, se solicita el motivo de solicitud del permiso).
 * Validación de un permiso: Esta acción representa la consulta por la validez de un permiso ya solicitado, haciendo alusión a verificar si esta dentro del marguen de tiempo otorgado para el permiso.
+
+* El sistema se puede visualizar en la siguiente url: http://35.226.46.146/ , de todos modos, a continuación se dejan las vistas principales del mismo.
 
 ***
 
@@ -35,7 +37,7 @@ Dentro del sistema se posee una pagina principal en donde se pueden realizar dos
 ## Arquitectura
 ![Arquitectura](https://i.imgur.com/szZHqPH.png)
 
-La arquitectura propuesta e implementada, es algo simple. Consta de una máquina en la nube, configurada en GoogleCloud, dentro de la máquina existen 2 contenedores que comparten una red privada configurada en docker para la comunicación entre el módulo de backend y la base de datos. Además, el módulo de Frontend se despliega bajo un servicio de Apache 2. 
+La arquitectura propuesta e implementada, es algo simple. Consta de una máquina en la nube, configurada en GoogleCloud la cual sus caracteristicas recaen en un sistema operativo Ubuntu 18, cuenta con 1 vCPU y 3,75GB de memoria, por ultimo se da a conocer la ubicación de este la cual es en Zona us-central1-a, dentro de la máquina existen 2 contenedores que comparten una red privada configurada en docker para la comunicación entre el módulo de backend y la base de datos. Además, el módulo de Frontend se despliega bajo un servicio de Apache 2. 
 Los puertos de comunicación entre servicios se explican en la figura anterior.
 La decisión de disponer el módulo de backend y la base de datos en contenedores Docker es tomada pensando en la posible necesidad de escalamiento del sistema, eventualmente podría ser más simple replicar y distribuir la carga del sistema.
 
@@ -47,9 +49,9 @@ La decisión de disponer el módulo de backend y la base de datos en contenedore
 | Características | ¿ Que significa? | ¿La arquitectura lo contiene? |
 | -------- | -------- | -------- | 
 | Disponibilidad de los recursos     |   Facilitar a los usuarios y aplicaciones acceder recursos remotos de manera eficiente, es decir dispone de una disponibilidad de la información garantizada lo cual nos indica que la continuidad del negocio esta resguardada en un 99,99% o bien el porcentaje que proveedor provea | El sistema tiene una disponibilidad parcial en la web, si bien, el usuario puede acceder de cualquier parte del mundo eso no quiere decir que los recursos estén completamente disponibles, está en completa dependencia del distribuidor de servicios cloud, en este caso Google Cloud y de la zona en la que está corriendo el sistema, si este llega a fallar no se tiene ninguna estrategia de resguardo o replicación para que el sistema siga funcionando. Por ahora el sistema funciona en una sola máquina en la nube.
-| Transparencia de la distribución  | Describe el hecho de esconder procesos y recursos que estan fisicamente distribuidos en multiples computadores. Además, usuarios y aplicaciones solo visualizan un unico sistema. Finalmente, para lograr que un sistema distribuido sea transparente este debe contar y cumplir con las siguientes caracteristicas: Concurrencia, Ubicación, Persistencia , Migración, Acceso, Falla, Re-localización y Replicas. | Se puede dar a entender que actualmente el sistema que fue desarrollado no esta cumpliendo con la transparencia de la solución, debido que el sistema completo esta alojado y corriendo en una sola maquina virual (Gcloud) y no en diversas cada uno de sus componentes. Además, al tener la utilización de la tecnologia de Docker para el despliegue del backend y la respectiva base de datos que se esta utilizando estan siendo desplegadas solo en la maquina del sistema completo, por ende, se puede deducir y afirmar que no se contiene una distribución de trabajo al momento de realizar las distintas actividades que compromete al sistema (Crear formularios o bien validar si un formulario esta valido en un momento en especifico). 
-| Apertura | Describe al sistema que ofrece servicios bajo reglas estándar (sintaxis, semántica). Se caracterizan por utilizar Interface Definition Language (IDL), el cual es un lenguaje de especificación de componenetes de un sistema, ejemplos de estos son: Advanced Programming Interface (API) o llamadas a procedimientos remotos (RPC) | El sistema que se desarrollo cumple debido que se basa en la comunicaión mediante una API REST. Si se describen las comunicaiones que existen, se puede destacar que las respestas de las solicitudes se hacen mediante el formato Json para los distintos metodos ya para el metodo de creación de un formulario o bien el metodo que permite validar un formulario, lo cual nos brinda una facil migración a otro sistema, debido que las entradas y salidas que contiene los distintos metodos no cambiaran.
-| Escalabilidad Horizontal y Vertical | Es la propiedad deseable de un sistema que indica su habilidad para reaccionar y adaptarse sin perder calidad, o bien manejar el crecimiento continuo de trabajo de manera fluida, o bien para estar preparado para hacerse más grande sin perder calidad en los servicios ofrecidos. Debemos tener en cuenta que esto se puede realizar de manera Horizontal en donde se aumenta la cantidad de recursos del sistema y en la escalabilidad vertical se tiene que se aumenta la capacidad de los rescursos que se tiene actualmente | La arquitectura actual del sistema realizado no es escalable debido que cada uno de los componentes que conforman al sistemo no contienen replicas asociadas, lo cual conlleva a que el sistema no pueda responder una cantidad de solicitudes de forma simultanea. Actualmente, estamos expuesto a que se produzcan cuellos de botella dentro del sistema, por distinta maniobras una de estas es que se realicen una cantidad de solicitudes simultaneo y no de a basto el sistema, ya que no se tiene un sistema de cache que evita consultar reiteradamente los datos a esta misma y poder aumentar el tiempo de respuesta en ciertas consultas que se realicen, por otro lado, no se cuenta con una base de datos que este implementada de forma particionada para que se pueda brindar a distintas instancias de estas para resolver las distintas consultas que se le realizan al sistema. Finalmente, como equipo de trabajo este es un tema que nos interesa bastante, por lo cual se busca implementar algun metodo que nos permita pod
+| Transparencia de la distribución  | Describe el hecho de esconder procesos y recursos que estan fisicamente distribuidos en multiples computadores. Además, usuarios y aplicaciones solo visualizan un unico sistema. Finalmente, para lograr que un sistema distribuido sea transparente este debe contar y cumplir con las siguientes caracteristicas: Concurrencia, Ubicación, Persistencia , Migración, Acceso, Falla, Re-localización y Replicas. | Se puede dar a entender que actualmente el sistema que fue desarrollado no esta cumpliendo con la transparencia de la solución, debido que el sistema completo esta alojado y corriendo en una sola maquina virtual (Gcloud) y no en diversas cada uno de sus componentes. Además, al tener la utilización de la tecnologia de Docker para el despliegue del backend y la respectiva base de datos que se esta utilizando estan siendo desplegadas en conjunto como se dijo anteriormente, por ende, se puede deducir y afirmar que no se contiene una distribución de trabajo al momento de realizar las distintas actividades que compromete al sistema (Crear formularios o bien validar si un formulario esta valido en un momento en especifico). 
+| Apertura | Describe al sistema que ofrece servicios bajo reglas estándar (sintaxis, semántica). Se caracterizan por utilizar Interface Definition Language (IDL), el cual es un lenguaje de especificación de componenetes de un sistema, ejemplos de estos son: Advanced Programming Interface (API) o llamadas a procedimientos remotos (RPC) | El sistema que se desarrollo cumple con la apertura, debido que se basa en la comunicaión mediante una API REST. Si se describen las comunicaiones que existen, se puede destacar que las respuestas de las solicitudes se hacen mediante el formato Json para los distintos metodos, ya sea para el metodo de creación de un formulario o bien el metodo que permite validar un formulario, lo cual nos brinda una facil migración a otro sistema, debido que las entradas y salidas que contiene los distintos metodos no cambiaran y se mantiene constante en el tiempo.
+| Escalabilidad Horizontal y Vertical | Es la propiedad deseable de un sistema que indica su habilidad para reaccionar y adaptarse sin perder calidad, o bien manejar el crecimiento continuo de trabajo de manera fluida, o bien para estar preparado para hacerse más grande sin perder calidad en los servicios ofrecidos. Debemos tener en cuenta que esto se puede realizar de manera Horizontal en donde se aumenta la cantidad de recursos del sistema y en la escalabilidad vertical se tiene que se aumenta la capacidad de los rescursos que se tiene actualmente | La arquitectura actual del sistema realizado no es escalable debido que cada uno de los componentes que conforman al sistema no contienen replicas asociadas, lo cual conlleva a que el sistema no pueda responder una cantidad de solicitudes de forma simultanea. Actualmente, estamos expuesto a que se produzcan cuellos de botella dentro del sistema, por distinta maniobras una de estas es que se realicen una cantidad de solicitudes simultaneo y no de a basto el sistema, ya que no se tiene un mecanismo de sistema de cache que evita consultar reiteradamente los datos a la base de datos y asi poder aumentar el tiempo de respuesta en ciertas consultas que se realicen, por otro lado, no se cuenta con una base de datos que este implementada de forma particionada para que se pueda brindar a distintas instancias de estas las distintas consultas que se le realizan al sistema. Finalmente, como equipo de trabajo este particularmente es un tema que nos interesa bastante, por lo cual se busca implementar algun metodo que nos permita poder mejorar el tiempo de respuesta de esto en particular, ya bien utilizando la tecnologia de Kubernetes o algún otro metodo que nos provea poder asegurar dicha caracteristica (Cache o partionamiento de la base de datos).
 
 
 ### Rendimiento
@@ -169,28 +171,30 @@ El sistema consta además de una sección de verificación de un permiso, para t
 
 ## Resultados
 ### Solicitud de permiso
+En las siguientes tablas y gráficos se exponen los resultados de aplicar las pruebas descritas con anterioridad en la sección de solicitud de permiso bajo distintos ambientes. Por cosas prácticas y no sobrecargar de gráficas los resultados, se agregan las más representativas de los flujos medio y extremo para ver el contraste de un flujo normal y uno exigido.
+
 #### Flujo Bajo (x1)
 | Test            | Escenarios lanzados | Escenarios completados | Solicitudes completadas | p99    | p95 | 200 | 400 | Errores |
 | --------------- | ------------------- | ---------------------- | ----------------------- | --- | --- | --- | --- | ------- |
-| Constante| 500| 500| 500||||||
-| Aumento|||||||||
-| Decrecimiento   |||||||||
-| Aumento gradual |||||||||
+| Constante| 500| 500| 500|383.5|406.1|500|0|NO|
+| Aumento|2250|2250|2250|384.6|890.2|2250|0|NO|
+| Decrecimiento   |1879|158|928|111727.9|112054.3|168|760|ESOCKETTIMEDOUT: 1721|
+| Aumento gradual |293|76|152|119573.6|120077.8|152|0|ESOCKETTIMEDOUT: 217|
 #### Flujo Medio (x3)
 | Test            | Escenarios lanzados | Escenarios completados | Solicitudes completadas | p99    | p95 | 200 | 400 | Errores |
 | --------------- | ------------------- | ---------------------- | ----------------------- | --- | --- | --- | --- | ------- |
-| Constante| 500| 500| 500||||||
-| Aumento|||||||||
-| Decrecimiento   |||||||||
-| Aumento gradual |||||||||
+| Constante| 1500| 1500| 1500|75205|76714.1|943|557|NO|
+| Aumento|6750|6750|6750|3178.9|5951.9|6750|0|NO|
+| Decrecimiento   |5654|5551|5551|44319|75381|5551|0|ECONNRESET: 92 - ETIMEDOUT: 1 - ESOCKETTIMEDOUT: 10|
+| Aumento gradual |473|473|473|378.9|613.6|473|0|NO|
 
 #### Flujo Alto (x5)
 | Test            | Escenarios lanzados | Escenarios completados | Solicitudes completadas | p99    | p95 | 200 | 400 | Errores |
 | --------------- | ------------------- | ---------------------- | ----------------------- | --- | --- | --- | --- | ------- |
-| Constante| 500| 500| 500||||||
-| Aumento|||||||||
-| Decrecimiento   |||||||||
-| Aumento gradual |||||||||
+| Constante| 2500| 2500| 2500|360.8|770.9|2500|0|NO|
+| Aumento|11250|10635|10636|64191.5|85350.2|10636|ECONNRESET: 246 - ESOCKETTIMEDOUT: 98 - ETIMEDOUT: 271|
+| Decrecimiento   |9425|406|1212|119567.3|119843|520|692|ECONNRESET: 216 - ESOCKETTIMEDOUT: 8439 - ETIMEDOUT: 366|
+| Aumento gradual |1522|0|0|NA|NA|NA|NA|NA|
 #### Flujo Extremo (x10)
 | Test            | Escenarios lanzados | Escenarios completados | Solicitudes completadas | p99    | p95 | 200 | 400 | Errores |
 | --------------- | ------------------- | ---------------------- | ----------------------- | --- | --- | --- | --- | ------- |
@@ -258,12 +262,12 @@ En las tablas y gráficos siguientes se exponen los resultados obtenidos tras re
 | Aumento gradual |1522|1522|1522| 1368.1| 1522.4|1522|0|NO|
 
 - Gráficas flujo constante: 
-- ![](https://i.imgur.com/XkmFJWA.png)
+![](https://i.imgur.com/XkmFJWA.png)
 ![](https://i.imgur.com/838OnvO.png)
 
 
 - Gráficas flujo con aumento: 
-- ![](https://i.imgur.com/MjF5GEo.png)
+![](https://i.imgur.com/MjF5GEo.png)
 ![](https://i.imgur.com/wOVRFga.png)
 
 
