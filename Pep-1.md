@@ -32,7 +32,29 @@ Dentro del sistema se posee una pagina principal en donde se pueden realizar dos
 
 ![Verificacion de permiso](https://i.imgur.com/lN9Qqbw.png)
 
+### Ejecución de pruebas
+Para ejecutar las pruebas en el sistema, se debe ejecutar en la raíz del repositorio la siguiente instrucción en la terminal:
+> sh ./runTest.sh
+> 
+De esta forma, la terminal muestra por pantalla el siguiente menú: 
 
+![](https://i.imgur.com/AkCrK62.png)
+
+Donde se debe seleccionar el caso de prueba a los cuales se quieren aplicar los test, se elige una opción y el sistema muestra otro menú:
+
+![](https://i.imgur.com/8224ECX.png)
+
+En este caso se debe elegir el nivel de carga que se quiere aplicar al sistema teniendo como opciones Baja, Media, Alta o Extrema.
+
+Una vez seleccionadas las opciones, el sistema iniciará los test, una vez terminado uno de los 4 test despliegará automáticamente un dashboard en el navegador por defecto con los resultados obtenidos.
+
+![](https://i.imgur.com/YAJMyvt.png =500x)
+
+Además, la terminal se quedará a la espera de la reanudación de los test solicitando al usuario presionar Enter para continuar.
+
+![](https://i.imgur.com/SWviNFv.png)
+
+Una vez terminados los cuatro test, el sistema volverá al menú inicial luego de presionar enter.
 
 ## Arquitectura
 ![Arquitectura](https://i.imgur.com/szZHqPH.png)
@@ -199,6 +221,7 @@ En las siguientes tablas y gráficos se exponen los resultados de aplicar las pr
 ![](https://i.imgur.com/LCxehNC.png)
 
 - Gráficas flujo con disminución: 
+
 ![](https://i.imgur.com/kPjer8K.png)
 
 - Gráficas flujo creciente gradual: 
@@ -218,10 +241,36 @@ En las siguientes tablas y gráficos se exponen los resultados de aplicar las pr
 #### Flujo Extremo (x10)
 | Test            | Escenarios lanzados | Escenarios completados | Solicitudes completadas | p99    | p95 | 200 | 400 | Errores |
 | --------------- | ------------------- | ---------------------- | ----------------------- | --- | --- | --- | --- | ------- |
-| Constante| 500| 500| 500||||||
-| Aumento|||||||||
-| Decrecimiento   |||||||||
-| Aumento gradual |||||||||
+| Constante| 5000| 5000| 5000|492.7|1013.3|5000|0|NO|
+| Aumento|22500|13542|13554|92562.9|116284.7|13554|0|ECONNRESET: 1718 - ESOCKETTIMEDOUT: 2287 - ETIMEDOUT: 4953|
+| Decrecimiento   |19071|260|1083|119234.6|121613.2|413|670|ECONNRESET: 2510 - ESOCKETTIMEDOUT: 11538 - ETIMEDOUT: 4766|
+| Aumento gradual |1505|40|810|109178.2|109571.6|50|760|ESOCKETTIMEDOUT: 1465|
+
+- Gráficas flujo constante: 
+
+![](https://i.imgur.com/SkFU8oy.png)
+![](https://i.imgur.com/rqAFJ6m.png)
+
+
+- Gráficas flujo con aumento: 
+
+![](https://i.imgur.com/z76tAQ3.png)
+![](https://i.imgur.com/6QcKEwE.png)
+
+- Gráficas flujo con disminución: 
+![](https://i.imgur.com/ok13ONy.png)
+![](https://i.imgur.com/6tVrU9I.png)
+
+
+- Gráficas flujo creciente gradual: 
+![](https://i.imgur.com/vOTdj0n.png)
+![](https://i.imgur.com/yyekmlB.png)
+
+
+
+- El sistema en varias oportunidades colapsó completamente, llegando al 100% de su capacidad de procesamiento de CPU según las métricas de Google Cloud. 
+- Los resultados muestran que existe gran cantidad de solicitudes que terminan en estado de error por error interno del servidor. 
+- Aún cuando en el caso del test gradual los escenarios lanzados son pocos, el rendimiento obtenido no es el esperado ya que muchas de las solicitudes quedan en estado de error.
 
 ### Verificación de un permiso
 En las tablas y gráficos siguientes se exponen los resultados obtenidos tras realizar las pruebas detalladas a la sección de la verificación de un permiso. Para no sobrecargar de información la sección, se agregarán gráficas en los Flujos Medios y Altos para hacer un contraste del funcionamiento en condiciones normales y ya más sobrecargantes.
@@ -269,7 +318,7 @@ En las tablas y gráficos siguientes se exponen los resultados obtenidos tras re
 | Test            | Escenarios lanzados | Escenarios completados | Solicitudes completadas | p99    | p95 | 200 | 400 | Errores |
 | --------------- | ------------------- | ---------------------- | ----------------------- | --- | --- | --- | --- | ------- |
 | Constante| 2500| 2500| 2500|355.8|371.6|2500|0|NO|
-| Aumento|11250|10939|10949|56650.6|89655.5|0|400| ECONNRESET: 70 - ESOCKETTIMEDOUT: 240 - ETIMEDOUT: 1|
+| Aumento|11250|10939|10949|56650.6|89655.5|10668|0| ECONNRESET: 70 - ESOCKETTIMEDOUT: 240 - ETIMEDOUT: 1|
 | Decrecimiento   |9371|9090|9091|82131.5|94757.1|9091|0|ECONNRESET: 177 - ESOCKETTIMEDOUT: 50 - ETIMEDOUT: 54|
 | Aumento gradual |1515|1515|1515|363.7|402.3|1515|0|NO|
 
@@ -301,13 +350,28 @@ En las tablas y gráficos siguientes se exponen los resultados obtenidos tras re
 ![](https://i.imgur.com/7YVXrSt.png)
 
 
+- Los resultados muestran un claro aumento en el tiempo de respuesta del sistema, desde milisegundos en el ambiente de prueba más ligero, hasta segundos inclusive de retardo en el ambiente más exigente.
 
+- Existe un comportamiento que se repite entre  cada ambiente de prueba ya que hay una diferencia entre los test de Aumento y Decrecimiento en sus tiempos de respuesta, siendo el tiempo de Decrecimiento mayor que el de Aumento, se puede inferir que el sistema al ser estresado al principio y llevado a su límite demora un tiempo en liberar recursos para poder responder a las solicitudes pendietes generando un retraso en la respuesta. 
 
+- Con respecto a los errores que nos surguieron durante la base de realización de las pruebas tenemos los siguientes:
 
+    - ESOCKETTIMEDOUT: Este error se debe a la superación del tiempo de espera de lectura
+    - ECONNRESET: Este error significa que el otro lado de la conversación TCP cerró abruptamente su extremo de la conexión
+    - ETIMEDOUT: Este error se debe a la superación del tiempo de espera de conexión.
 
 
 ## Conclusión
-Get vs post - escritura siempre mas lento que la lectura
+- Dado que en la sección de verificación del permiso la solicitud corresponde a un simple get con la id que ordena al sistema buscar entre todos los permisos si el que se ha enviado está activo o no, es una consulta más simple y tarda menos en general en cada uno de los test ,en comparación con la solicitud de un permiso que realiza una escritura en la base de datos, dado que la escritura tiende a ser más laboriosa que la lectura al manejar una cantidad de datos reducida como la que se tenía en el momento de las pruebas. En los resultados se evidencian las dificultades que tuvo el sistema en soportar una alta exigencia de solicitudes de permisos en comparación a las verificaciones los mismos.
+
+- Al momento de realizar las pruebas de estres se vio en mas de una oportunidad que la maquina virtual estaba siendo utilizada con su maxima capacidad, esto debido a la cantidad de test realizado y a la gran cantidad de solicitudes que se estaban realizando al sistema simultaneamente. Principalmente, en los test de clasificados como bajos y medios no poseian el potencial para poder dar de baja al servidor sin embargo, no era lo mismo al momento de ejecutar los test clasificados como altos y extremos, debido que en la mayor parte de las ejecuciones realizadas terminaban ya bien utilizando la capacidad maxima de la maquina o bien dejandolo inoperativa para el publico. Lo cual provoca que el sistema no este cumpliendo con uno de los principios de los sistemas distribuidos que es poseer alta disponiblidad de los datos.
+
+![](https://i.imgur.com/HWYEGrc.png)
+
+- Por otro lado, tenemos que el tiempo de recuperación del servidor utilizado proveniente de Gcloud, al momento de dejarlo inoperativo debido a la gran cantidad de solicitudes realizadas era bastante amplio, aproximadamente llegaba a los 20 minutos dependiento de la cantidad de consultas procesadas, esto se considera bastante interesante debido que el tiempo de recuperacion o liberacion de memoria que tiene es un tiempo no despreciable, debido que si hacemos el simil con una disponibilidad que se ocupa en grandes empresas que es del 99,99% (o bien llamada cuatro nueves) nos indica que el sistema posee una no disponibilidad de 4.38 minutos/mes o 52.6 minutos/año [7], lo anterior expone la cantidad de mejoras que se  pueden realizar a dicho proyecto, para poder cumplir con los mayores estandares de calidad que contiene los softwares que son desarrollados por las grandes empresas. Las mejoras pueden incluir nuevas configuraciones de la arquitectura, como también el implementar nuevas tecnologías que puedan ser un aporte al balanceo de cargas, replicación de datos o a cualquier otra característica de un sistema distribuido.
+
+![](https://i.imgur.com/Nrrn9VB.png)
+
 
 
 ## Referencias
@@ -318,3 +382,4 @@ Get vs post - escritura siempre mas lento que la lectura
 * [4] https://www.hostinger.es/tutoriales/que-es-apache/
 * [5] https://www.adictosaltrabajo.com/2018/02/22/tests-de-rendimiento-con-artillery/
 * [6] https://www.gob.cl/coronavirus/?gclid=EAIaIQobChMI2-WGst-x6wIVFA-RCh26oAJLEAAYASAAEgKYx_D_BwE
+* [7] https://es.wikipedia.org/wiki/Alta_disponibilidad
