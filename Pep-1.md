@@ -189,6 +189,7 @@ El escenario establece que cada usuario creado por el script genere una solicitu
 El sistema consta además de una sección de verificación de un permiso, para tal caso el escenario se configura de una forma diferente, puesto que la solicitud que en este caso se genera es un get como se puede apreciar en la figura 8.
 
 ![Figura 8](https://i.imgur.com/osAkBFT.png)
+
 *Figura 8: Escenario de verificación de permiso*
 
 ## Resultados
