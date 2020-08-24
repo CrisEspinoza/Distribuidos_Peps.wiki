@@ -21,13 +21,14 @@ Dentro del sistema se posee una pagina principal en donde se pueden realizar dos
 
 * Imagen de referencia del sistema de creación de permiso:
 
-[[Imagen]]
+![Solicitud de permiso](https://i.imgur.com/qNp0iyE.png)
+
 
 ***
 
 * Imagen de referencia del sistema de validación de un permiso:
 
-[[Imagen]]
+![Verificacion de permiso](https://i.imgur.com/lN9Qqbw.png)
 
 
 
@@ -45,11 +46,10 @@ La decisión de disponer el módulo de backend y la base de datos en contenedore
 
 | Características | ¿ Que significa? | ¿La arquitectura lo contiene? |
 | -------- | -------- | -------- | 
-| Disponibilidad de los recursos     |   Facilitar a los usuarios y aplicaciones acceder recursos   remotos de manera eficiente | a
-| Transparencia de la distribución  | Describe el hecho de esconder procesos y recursos que estan fisicamente distribuidos en multiples computadores. Además, usuarios y aplicaciones solo visualizan un unico sistema.  | 
-| Apertura | | 
-| Escalabilidad Horizontal| |
-| Escabilidad Vertical | | 
+| Disponibilidad de los recursos     |   Facilitar a los usuarios y aplicaciones acceder recursos remotos de manera eficiente, es decir dispone de una disponibilidad de la información garantizada lo cual nos indica que la continuidad del negocio esta resguardada en un 99,99% o bien el porcentaje que proveedor provea | El sistema tiene una disponibilidad parcial en la web, si bien, el usuario puede acceder de cualquier parte del mundo eso no quiere decir que los recursos estén completamente disponibles, está en completa dependencia del distribuidor de servicios cloud, en este caso Google Cloud y de la zona en la que está corriendo el sistema, si este llega a fallar no se tiene ninguna estrategia de resguardo o replicación para que el sistema siga funcionando. Por ahora el sistema funciona en una sola máquina en la nube.
+| Transparencia de la distribución  | Describe el hecho de esconder procesos y recursos que estan fisicamente distribuidos en multiples computadores. Además, usuarios y aplicaciones solo visualizan un unico sistema. Finalmente, para lograr que un sistema distribuido sea transparente este debe contar y cumplir con las siguientes caracteristicas: Concurrencia, Ubicación, Persistencia , Migración, Acceso, Falla, Re-localización y Replicas. | Se puede dar a entender que actualmente el sistema que fue desarrollado no esta cumpliendo con la transparencia de la solución, debido que el sistema completo esta alojado y corriendo en una sola maquina virual (Gcloud) y no en diversas cada uno de sus componentes. Además, al tener la utilización de la tecnologia de Docker para el despliegue del backend y la respectiva base de datos que se esta utilizando estan siendo desplegadas solo en la maquina del sistema completo, por ende, se puede deducir y afirmar que no se contiene una distribución de trabajo al momento de realizar las distintas actividades que compromete al sistema (Crear formularios o bien validar si un formulario esta valido en un momento en especifico). 
+| Apertura | Describe al sistema que ofrece servicios bajo reglas estándar (sintaxis, semántica). Se caracterizan por utilizar Interface Definition Language (IDL), el cual es un lenguaje de especificación de componenetes de un sistema, ejemplos de estos son: Advanced Programming Interface (API) o llamadas a procedimientos remotos (RPC) | El sistema que se desarrollo cumple debido que se basa en la comunicaión mediante una API REST. Si se describen las comunicaiones que existen, se puede destacar que las respestas de las solicitudes se hacen mediante el formato Json para los distintos metodos ya para el metodo de creación de un formulario o bien el metodo que permite validar un formulario, lo cual nos brinda una facil migración a otro sistema, debido que las entradas y salidas que contiene los distintos metodos no cambiaran.
+| Escalabilidad Horizontal y Vertical | Es la propiedad deseable de un sistema que indica su habilidad para reaccionar y adaptarse sin perder calidad, o bien manejar el crecimiento continuo de trabajo de manera fluida, o bien para estar preparado para hacerse más grande sin perder calidad en los servicios ofrecidos. Debemos tener en cuenta que esto se puede realizar de manera Horizontal en donde se aumenta la cantidad de recursos del sistema y en la escalabilidad vertical se tiene que se aumenta la capacidad de los rescursos que se tiene actualmente | 
 
 
 ### Rendimiento
@@ -169,74 +169,71 @@ El sistema consta además de una sección de verificación de un permiso, para t
 
 ## Resultados
 ### Solicitud de permiso
-
 #### Flujo Bajo (x1)
-
-| Test    | Escenarios lanzados | Escenarios completados | Solicitudes completadas | Tiempo medio de respuesta (ms) | 200 | 400 | Errores |
-| --- | ------------------- | ---------------------- | ----------------------- | ------------------------- | --- | --- | ------- | 
-| Constante |                     |                        |                         |                           |     |     |         |
-|Aumento|                     |                        |                         |                           |     |     |         |
-|Decrecimiento|                     |                        |                         |                           |     |     |         |
-|Aumento gradual|                     |                        |                         |                           |     |     |         |
-
+| Test            | Escenarios lanzados | Escenarios completados | Solicitudes completadas | p99    | p95 | 200 | 400 | Errores |
+| --------------- | ------------------- | ---------------------- | ----------------------- | --- | --- | --- | --- | ------- |
+| Constante| 500| 500| 500||||||
+| Aumento|||||||||
+| Decrecimiento   |||||||||
+| Aumento gradual |||||||||
 #### Flujo Medio (x3)
-| Test    | Escenarios lanzados | Escenarios completados | Solicitudes completadas | Tiempo medio de respuesta (ms) | 200 | 400 | Errores |
-| --- | ------------------- | ---------------------- | ----------------------- | ------------------------- | --- | --- | ------- | 
-| Constante |                     |                        |                         |                           |     |     |         |
-|Aumento|                     |                        |                         |                           |     |     |         |
-|Decrecimiento|                     |                        |                         |                           |     |     |         |
-|Aumento gradual|                     |                        |                         |                           |     |     |         |
+| Test            | Escenarios lanzados | Escenarios completados | Solicitudes completadas | p99    | p95 | 200 | 400 | Errores |
+| --------------- | ------------------- | ---------------------- | ----------------------- | --- | --- | --- | --- | ------- |
+| Constante| 500| 500| 500||||||
+| Aumento|||||||||
+| Decrecimiento   |||||||||
+| Aumento gradual |||||||||
 
 #### Flujo Alto (x5)
-| Test    | Escenarios lanzados | Escenarios completados | Solicitudes completadas | Tiempo medio de respuesta (ms) | 200 | 400 | Errores |
-| --- | ------------------- | ---------------------- | ----------------------- | ------------------------- | --- | --- | ------- | 
-| Constante |                     |                        |                         |                           |     |     |         |
-|Aumento|                     |                        |                         |                           |     |     |         |
-|Decrecimiento|                     |                        |                         |                           |     |     |         |
-|Aumento gradual|                     |                        |                         |                           |     |     |         |
-
+| Test            | Escenarios lanzados | Escenarios completados | Solicitudes completadas | p99    | p95 | 200 | 400 | Errores |
+| --------------- | ------------------- | ---------------------- | ----------------------- | --- | --- | --- | --- | ------- |
+| Constante| 500| 500| 500||||||
+| Aumento|||||||||
+| Decrecimiento   |||||||||
+| Aumento gradual |||||||||
 #### Flujo Extremo (x10)
-| Test    | Escenarios lanzados | Escenarios completados | Solicitudes completadas | Tiempo medio de respuesta (ms) | 200 | 400 | Errores |
-| --- | ------------------- | ---------------------- | ----------------------- | ------------------------- | --- | --- | ------- | 
-| Constante |                     |                        |                         |                           |     |     |         |
-|Aumento|                     |                        |                         |                           |     |     |         |
-|Decrecimiento|                     |                        |                         |                           |     |     |         |
-|Aumento gradual|                     |                        |                         |                           |     |     |         |
-
-
+| Test            | Escenarios lanzados | Escenarios completados | Solicitudes completadas | p99    | p95 | 200 | 400 | Errores |
+| --------------- | ------------------- | ---------------------- | ----------------------- | --- | --- | --- | --- | ------- |
+| Constante| 500| 500| 500||||||
+| Aumento|||||||||
+| Decrecimiento   |||||||||
+| Aumento gradual |||||||||
 
 ### Verificación de un permiso
+
+
 #### Flujo Bajo (x1)
-| Test    | Escenarios lanzados | Escenarios completados | Solicitudes completadas | Tiempo medio de respuesta (ms) | 200 | 400 | Errores |
-| --- | ------------------- | ---------------------- | ----------------------- | ------------------------- | --- | --- | ------- | 
-| Constante |                     |                        |                         |                           |     |     |         |
-|Aumento|                     |                        |                         |                           |     |     |         |
-|Decrecimiento|                     |                        |                         |                           |     |     |         |
-|Aumento gradual|                     |                        |                         |                           |     |     |         |
+
+| Test            | Escenarios lanzados | Escenarios completados | Solicitudes completadas | p99    | p95 | 200 | 400 | Errores |
+| --------------- | ------------------- | ---------------------- | ----------------------- | --- | --- | --- | --- | ------- |
+| Constante| 500| 500| 500|361.9|368|500|0|NO|
+| Aumento|2250|2250|2250|374.7|898.5|2250|0|NO|
+| Decrecimiento   |1899|1899|1899|3617|436.5|1899|0|NO|
+| Aumento gradual |310|310|310|376.5|665.8|310|0|NO|
 
 #### Flujo Medio (x3)
-| Test    | Escenarios lanzados | Escenarios completados | Solicitudes completadas | Tiempo medio de respuesta (ms) | 200 | 400 | Errores |
-| --- | ------------------- | ---------------------- | ----------------------- | ------------------------- | --- | --- | ------- | 
-| Constante |                     |                        |                         |                           |     |     |         |
-|Aumento|                     |                        |                         |                           |     |     |         |
-|Decrecimiento|                     |                        |                         |                           |     |     |         |
-|Aumento gradual|                     |                        |                         |                           |     |     |         |
+| Test            | Escenarios lanzados | Escenarios completados | Solicitudes completadas | p99    | p95 | 200 | 400 | Errores |
+| --------------- | ------------------- | ---------------------- | ----------------------- | --- | --- | --- | --- | ------- |
+| Constante| 1500| 1500| 1500|359.7|82.4|1500|0|NO|
+| Aumento|6750|6750|6750|2478.3|5045.2|6750|0|NO|
+| Decrecimiento   |5612|5488|5488|48561.8|75060|5488|0|ECONNRESET:111 - ETIMEDOUT:4 - ESOCKETTIMEDOUT:9|
+| Aumento gradual |467|467|467|382|930.3|467|0|NO|
 
 #### Flujo Alto (x5)
-| Test    | Escenarios lanzados | Escenarios completados | Solicitudes completadas | Tiempo medio de respuesta (ms) | 200 | 400 | Errores |
-| --- | ------------------- | ---------------------- | ----------------------- | ------------------------- | --- | --- | ------- | 
-| Constante |                     |                        |                         |                           |     |     |         |
-|Aumento|                     |                        |                         |                           |     |     |         |
-|Decrecimiento|                     |                        |                         |                           |     |     |         |
-|Aumento gradual|                     |                        |                         |                           |     |     |         |
+| Test            | Escenarios lanzados | Escenarios completados | Solicitudes completadas | p99    | p95 | 200 | 400 | Errores |
+| --------------- | ------------------- | ---------------------- | ----------------------- | --- | --- | --- | --- | ------- |
+| Constante| 2500| 2500| 2500|355.8|371.6|2500|0|NO|
+| Aumento|11250|10939|10949|56650.6|89655.5|0|400| ECONNRESET: 70 - ESOCKETTIMEDOUT: 240 - ETIMEDOUT: 1|
+| Decrecimiento   |9371|9090|9091|82131.5|94757.1|9091|0|ECONNRESET: 177 - ESOCKETTIMEDOUT: 50 - ETIMEDOUT: 54|
+| Aumento gradual |1515|1515|1515|363.7|402.3|1515|0|NO|
 
 #### Flujo Extremo (x10)
-| Test    | Escenarios lanzados | Escenarios completados | Solicitudes completadas | Tiempo medio de respuesta (ms) | 200 | 400 | Errores |
-| --- | ------------------- | ---------------------- | ----------------------- | ------------------------- | --- | --- | ------- | 
-| Constante |                     |                        |                         |                           |     |     |         |
-|Aumento|                     |                        |                         |                           |     |     |         |
-|Decrecimiento|                     |                        |                         |                           |     |     |         |
-|Aumento gradual|                     |                        |                         |                           |     |     |         |
+| Test            | Escenarios lanzados | Escenarios completados | Solicitudes completadas | p99    | p95 | 200 | 400 | Errores |
+| --------------- | ------------------- | ---------------------- | ----------------------- | --- | --- | --- | --- | ------- |
+| Constante| 5000| 5000| 5000|438.9|903.5|5000|0|NO|
+| Aumento|11219|10681|10681|70773.4|93041|10681|0|ECONNRESET: 269 - ESOCKETTIMEDOUT: 71 - ETIMEDOUT: 198|
+| Decrecimiento   |19049|10803|10869|92652.8|119950|10869|0|ECONNRESET: 1197 - ETIMEDOUT: 3332 - ESOCKETTIMEDOUT: 3717|
+| Aumento gradual |1522|1522|1522| 1368.1| 1522.4|1522|0|NO|
 
 
 
