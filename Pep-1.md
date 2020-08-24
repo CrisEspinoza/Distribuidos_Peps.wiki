@@ -17,7 +17,7 @@ Dentro del sistema se posee una pagina principal en donde se pueden realizar dos
 * Creación de un permiso: Esta acción representa la solicitud de un permiso mediante una serie de datos ingresados por parte del usuario (Rut, nombre y dirección de la persona y por último, se solicita el motivo de solicitud del permiso).
 * Validación de un permiso: Esta acción representa la consulta por la validez de un permiso ya solicitado, haciendo alusión a verificar si esta dentro del marguen de tiempo otorgado para el permiso.
 
-* El sistema se puede visualizar en la siguiente url: http://35.226.46.146/ , de todos modos, a continuación se dejan las vistas principales del mismo.
+* El sistema se puede visualizar en la siguiente url: http://pepdistribuidoscm.tk/ , de todos modos, a continuación se dejan las vistas principales del mismo.
 
 ***
 
@@ -48,7 +48,7 @@ La decisión de disponer el módulo de backend y la base de datos en contenedore
 
 | Características | ¿ Que significa? | ¿La arquitectura lo contiene? |
 | -------- | -------- | -------- | 
-| Disponibilidad de los recursos     |   Facilitar a los usuarios y aplicaciones acceder recursos remotos de manera eficiente, es decir dispone de una disponibilidad de la información garantizada lo cual nos indica que la continuidad del negocio esta resguardada en un 99,99% o bien el porcentaje que proveedor provea | El sistema tiene una disponibilidad parcial en la web, si bien, el usuario puede acceder de cualquier parte del mundo eso no quiere decir que los recursos estén completamente disponibles, está en completa dependencia del distribuidor de servicios cloud, en este caso Google Cloud y de la zona en la que está corriendo el sistema, si este llega a fallar no se tiene ninguna estrategia de resguardo o replicación para que el sistema siga funcionando. Por ahora el sistema funciona en una sola máquina en la nube.
+| Disponibilidad de los recursos     |   Facilitar a los usuarios y aplicaciones acceder recursos remotos de manera eficiente, es decir dispone de una disponibilidad de la información garantizada lo cual nos indica que la continuidad del negocio esta resguardada en un 99,99% o bien el porcentaje que proveedor provea | El sistema tiene una disponibilidad parcial en la web, si bien, el usuario puede acceder de cualquier parte eso no quiere decir que los recursos estén completamente disponibles, está en completa dependencia del distribuidor de servicios cloud, en este caso Google Cloud y de la zona en la que está corriendo el sistema, si este llega a fallar no se tiene ninguna estrategia de resguardo o replicación para que el sistema siga funcionando. Por ahora el sistema funciona en una sola máquina en la nube por lo tanto no se asegura la disponibilidad de los datos y recursos del sistema.
 | Transparencia de la distribución  | Describe el hecho de esconder procesos y recursos que estan fisicamente distribuidos en multiples computadores. Además, usuarios y aplicaciones solo visualizan un unico sistema. Finalmente, para lograr que un sistema distribuido sea transparente este debe contar y cumplir con las siguientes caracteristicas: Concurrencia, Ubicación, Persistencia , Migración, Acceso, Falla, Re-localización y Replicas. | Se puede dar a entender que actualmente el sistema que fue desarrollado no esta cumpliendo con la transparencia de la solución, debido que el sistema completo esta alojado y corriendo en una sola maquina virtual (Gcloud) y no en diversas cada uno de sus componentes. Además, al tener la utilización de la tecnologia de Docker para el despliegue del backend y la respectiva base de datos que se esta utilizando estan siendo desplegadas en conjunto como se dijo anteriormente, por ende, se puede deducir y afirmar que no se contiene una distribución de trabajo al momento de realizar las distintas actividades que compromete al sistema (Crear formularios o bien validar si un formulario esta valido en un momento en especifico). 
 | Apertura | Describe al sistema que ofrece servicios bajo reglas estándar (sintaxis, semántica). Se caracterizan por utilizar Interface Definition Language (IDL), el cual es un lenguaje de especificación de componenetes de un sistema, ejemplos de estos son: Advanced Programming Interface (API) o llamadas a procedimientos remotos (RPC) | El sistema que se desarrollo cumple con la apertura, debido que se basa en la comunicaión mediante una API REST. Si se describen las comunicaiones que existen, se puede destacar que las respuestas de las solicitudes se hacen mediante el formato Json para los distintos metodos, ya sea para el metodo de creación de un formulario o bien el metodo que permite validar un formulario, lo cual nos brinda una facil migración a otro sistema, debido que las entradas y salidas que contiene los distintos metodos no cambiaran y se mantiene constante en el tiempo.
 | Escalabilidad Horizontal y Vertical | Es la propiedad deseable de un sistema que indica su habilidad para reaccionar y adaptarse sin perder calidad, o bien manejar el crecimiento continuo de trabajo de manera fluida, o bien para estar preparado para hacerse más grande sin perder calidad en los servicios ofrecidos. Debemos tener en cuenta que esto se puede realizar de manera Horizontal en donde se aumenta la cantidad de recursos del sistema y en la escalabilidad vertical se tiene que se aumenta la capacidad de los rescursos que se tiene actualmente | La arquitectura actual del sistema realizado no es escalable debido que cada uno de los componentes que conforman al sistema no contienen replicas asociadas, lo cual conlleva a que el sistema no pueda responder una cantidad de solicitudes de forma simultanea. Actualmente, estamos expuesto a que se produzcan cuellos de botella dentro del sistema, por distinta maniobras una de estas es que se realicen una cantidad de solicitudes simultaneo y no de a basto el sistema, ya que no se tiene un mecanismo de sistema de cache que evita consultar reiteradamente los datos a la base de datos y asi poder aumentar el tiempo de respuesta en ciertas consultas que se realicen, por otro lado, no se cuenta con una base de datos que este implementada de forma particionada para que se pueda brindar a distintas instancias de estas las distintas consultas que se le realizan al sistema. Finalmente, como equipo de trabajo este particularmente es un tema que nos interesa bastante, por lo cual se busca implementar algun metodo que nos permita poder mejorar el tiempo de respuesta de esto en particular, ya bien utilizando la tecnologia de Kubernetes o algún otro metodo que nos provea poder asegurar dicha caracteristica (Cache o partionamiento de la base de datos).
@@ -188,6 +188,26 @@ En las siguientes tablas y gráficos se exponen los resultados de aplicar las pr
 | Decrecimiento   |5654|5551|5551|44319|75381|5551|0|ECONNRESET: 92 - ETIMEDOUT: 1 - ESOCKETTIMEDOUT: 10|
 | Aumento gradual |473|473|473|378.9|613.6|473|0|NO|
 
+- Gráficas flujo constante: 
+
+![](https://i.imgur.com/n2p364i.png)
+![](https://i.imgur.com/4RZX7Jg.png)
+
+- Gráficas flujo con aumento: 
+
+![](https://i.imgur.com/rm9bZX2.png)
+![](https://i.imgur.com/LCxehNC.png)
+
+- Gráficas flujo con disminución: 
+![](https://i.imgur.com/kPjer8K.png)
+
+- Gráficas flujo creciente gradual: 
+
+![](https://i.imgur.com/J1PWkeV.png)
+![](https://i.imgur.com/Iwirboi.png)
+
+
+
 #### Flujo Alto (x5)
 | Test            | Escenarios lanzados | Escenarios completados | Solicitudes completadas | p99    | p95 | 200 | 400 | Errores |
 | --------------- | ------------------- | ---------------------- | ----------------------- | --- | --- | --- | --- | ------- |
@@ -282,8 +302,12 @@ En las tablas y gráficos siguientes se exponen los resultados obtenidos tras re
 
 
 
-## Conclusión
 
+
+
+
+## Conclusión
+Get vs post - escritura siempre mas lento que la lectura
 
 
 ## Referencias
