@@ -49,7 +49,7 @@ La decisión de disponer el módulo de backend y la base de datos en contenedore
 | Disponibilidad de los recursos     |   Facilitar a los usuarios y aplicaciones acceder recursos remotos de manera eficiente, es decir dispone de una disponibilidad de la información garantizada lo cual nos indica que la continuidad del negocio esta resguardada en un 99,99% o bien el porcentaje que proveedor provea | El sistema tiene una disponibilidad parcial en la web, si bien, el usuario puede acceder de cualquier parte del mundo eso no quiere decir que los recursos estén completamente disponibles, está en completa dependencia del distribuidor de servicios cloud, en este caso Google Cloud y de la zona en la que está corriendo el sistema, si este llega a fallar no se tiene ninguna estrategia de resguardo o replicación para que el sistema siga funcionando. Por ahora el sistema funciona en una sola máquina en la nube.
 | Transparencia de la distribución  | Describe el hecho de esconder procesos y recursos que estan fisicamente distribuidos en multiples computadores. Además, usuarios y aplicaciones solo visualizan un unico sistema. Finalmente, para lograr que un sistema distribuido sea transparente este debe contar y cumplir con las siguientes caracteristicas: Concurrencia, Ubicación, Persistencia , Migración, Acceso, Falla, Re-localización y Replicas. | Se puede dar a entender que actualmente el sistema que fue desarrollado no esta cumpliendo con la transparencia de la solución, debido que el sistema completo esta alojado y corriendo en una sola maquina virual (Gcloud) y no en diversas cada uno de sus componentes. Además, al tener la utilización de la tecnologia de Docker para el despliegue del backend y la respectiva base de datos que se esta utilizando estan siendo desplegadas solo en la maquina del sistema completo, por ende, se puede deducir y afirmar que no se contiene una distribución de trabajo al momento de realizar las distintas actividades que compromete al sistema (Crear formularios o bien validar si un formulario esta valido en un momento en especifico). 
 | Apertura | Describe al sistema que ofrece servicios bajo reglas estándar (sintaxis, semántica). Se caracterizan por utilizar Interface Definition Language (IDL), el cual es un lenguaje de especificación de componenetes de un sistema, ejemplos de estos son: Advanced Programming Interface (API) o llamadas a procedimientos remotos (RPC) | El sistema que se desarrollo cumple debido que se basa en la comunicaión mediante una API REST. Si se describen las comunicaiones que existen, se puede destacar que las respestas de las solicitudes se hacen mediante el formato Json para los distintos metodos ya para el metodo de creación de un formulario o bien el metodo que permite validar un formulario, lo cual nos brinda una facil migración a otro sistema, debido que las entradas y salidas que contiene los distintos metodos no cambiaran.
-| Escalabilidad Horizontal y Vertical | Es la propiedad deseable de un sistema que indica su habilidad para reaccionar y adaptarse sin perder calidad, o bien manejar el crecimiento continuo de trabajo de manera fluida, o bien para estar preparado para hacerse más grande sin perder calidad en los servicios ofrecidos. Debemos tener en cuenta que esto se puede realizar de manera Horizontal en donde se aumenta la cantidad de recursos del sistema y en la escalabilidad vertical se tiene que se aumenta la capacidad de los rescursos que se tiene actualmente | 
+| Escalabilidad Horizontal y Vertical | Es la propiedad deseable de un sistema que indica su habilidad para reaccionar y adaptarse sin perder calidad, o bien manejar el crecimiento continuo de trabajo de manera fluida, o bien para estar preparado para hacerse más grande sin perder calidad en los servicios ofrecidos. Debemos tener en cuenta que esto se puede realizar de manera Horizontal en donde se aumenta la cantidad de recursos del sistema y en la escalabilidad vertical se tiene que se aumenta la capacidad de los rescursos que se tiene actualmente | La arquitectura actual del sistema realizado no es escalable debido que cada uno de los componentes que conforman al sistemo no contienen replicas asociadas, lo cual conlleva a que el sistema no pueda responder una cantidad de solicitudes de forma simultanea. Actualmente, estamos expuesto a que se produzcan cuellos de botella dentro del sistema, por distinta maniobras una de estas es que se realicen una cantidad de solicitudes simultaneo y no de a basto el sistema, ya que no se tiene un sistema de cache que evita consultar reiteradamente los datos a esta misma y poder aumentar el tiempo de respuesta en ciertas consultas que se realicen, por otro lado, no se cuenta con una base de datos que este implementada de forma particionada para que se pueda brindar a distintas instancias de estas para resolver las distintas consultas que se le realizan al sistema. Finalmente, como equipo de trabajo este es un tema que nos interesa bastante, por lo cual se busca implementar algun metodo que nos permita pod
 
 
 ### Rendimiento
@@ -164,7 +164,7 @@ El escenario establece que cada usuario creado por el script genere una solicitu
 #### Verificación de un permiso
 El sistema consta además de una sección de verificación de un permiso, para tal caso el escenario se configura de una forma diferente, puesto que la solicitud que en este caso se genera es un get como se puede apreciar en la figura 8.
 
-
+![Figura 8](https://i.imgur.com/osAkBFT.png)
 *Figura 8: Escenario de verificación de permiso*
 
 ## Resultados
@@ -200,7 +200,7 @@ El sistema consta además de una sección de verificación de un permiso, para t
 | Aumento gradual |||||||||
 
 ### Verificación de un permiso
-
+En las tablas y gráficos siguientes se exponen los resultados obtenidos tras realizar las pruebas detalladas a la sección de la verificación de un permiso. Para no sobrecargar de información la sección, se agregarán gráficas en los Flujos Medios y Altos para hacer un contraste del funcionamiento en condiciones normales y ya más sobrecargantes.
 
 #### Flujo Bajo (x1)
 
@@ -219,6 +219,28 @@ El sistema consta además de una sección de verificación de un permiso, para t
 | Decrecimiento   |5612|5488|5488|48561.8|75060|5488|0|ECONNRESET:111 - ETIMEDOUT:4 - ESOCKETTIMEDOUT:9|
 | Aumento gradual |467|467|467|382|930.3|467|0|NO|
 
+- Gráficas flujo constante: 
+
+![](https://i.imgur.com/TIz7GrH.png)
+![](https://i.imgur.com/MXxsBle.png)
+
+- Gráficas flujo con aumento: 
+
+![](https://i.imgur.com/yBcvvVY.png)
+![](https://i.imgur.com/EqpFuj2.png)
+
+- Gráficas flujo con disminución: 
+
+![](https://i.imgur.com/ZP1tGBN.png)
+
+- Gráficas flujo creciente gradual: 
+ 
+![](https://i.imgur.com/MxJvrwb.png)
+![](https://i.imgur.com/vRorbKv.png)
+
+
+
+
 #### Flujo Alto (x5)
 | Test            | Escenarios lanzados | Escenarios completados | Solicitudes completadas | p99    | p95 | 200 | 400 | Errores |
 | --------------- | ------------------- | ---------------------- | ----------------------- | --- | --- | --- | --- | ------- |
@@ -234,6 +256,25 @@ El sistema consta además de una sección de verificación de un permiso, para t
 | Aumento|11219|10681|10681|70773.4|93041|10681|0|ECONNRESET: 269 - ESOCKETTIMEDOUT: 71 - ETIMEDOUT: 198|
 | Decrecimiento   |19049|10803|10869|92652.8|119950|10869|0|ECONNRESET: 1197 - ETIMEDOUT: 3332 - ESOCKETTIMEDOUT: 3717|
 | Aumento gradual |1522|1522|1522| 1368.1| 1522.4|1522|0|NO|
+
+- Gráficas flujo constante: 
+- ![](https://i.imgur.com/XkmFJWA.png)
+![](https://i.imgur.com/838OnvO.png)
+
+
+- Gráficas flujo con aumento: 
+- ![](https://i.imgur.com/MjF5GEo.png)
+![](https://i.imgur.com/wOVRFga.png)
+
+
+- Gráficas flujo con disminución: 
+![](https://i.imgur.com/yTVB66h.png)
+![](https://i.imgur.com/nDCy3Q8.png)
+
+
+- Gráficas flujo creciente gradual: 
+![](https://i.imgur.com/omB8SqG.png)
+![](https://i.imgur.com/7YVXrSt.png)
 
 
 
