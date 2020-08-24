@@ -15,8 +15,6 @@ software que ayudan en la implementación de los conceptos vistos de manera teó
 
 ## Problema
 
-* bla bla
-
 * Se dejan dos apartados, en los cuales se puede ver reflejado la realización del problema en dos partes.
 
    * **[Pep 1](https://github.com/CrisEspinoza/Distribuidos_Peps/wiki/Pep-1)**
