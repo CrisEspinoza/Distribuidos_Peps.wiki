@@ -48,7 +48,7 @@ En este caso se debe elegir el nivel de carga que se quiere aplicar al sistema t
 
 Una vez seleccionadas las opciones, el sistema iniciará los test, una vez terminado uno de los 4 test despliegará automáticamente un dashboard en el navegador por defecto con los resultados obtenidos.
 
-![](https://i.imgur.com/YAJMyvt.png =500x)
+![](https://i.imgur.com/YAJMyvt.png)
 
 Además, la terminal se quedará a la espera de la reanudación de los test solicitando al usuario presionar Enter para continuar.
 
