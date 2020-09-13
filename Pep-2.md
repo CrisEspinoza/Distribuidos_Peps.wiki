@@ -23,6 +23,7 @@ Se realizara una pequeña descripción de las nuevas tecnologías que fueron uti
 * ***DigitalOcean***: Es un proveedor de hospedaje en la nube y que cuenta con opciones superiores a métodos tradicionales. Considerada como una de las 3 mejores del giro a nivel mundial, su principal atractivo consiste en la escalabilidad, lo que te permite contar con más recursos a medida que tu presencia digital se fortalece. [4]
 
 ## Arquitectura
+![despliege_solucion](https://ibb.co/5BFt3pY)
 
 ## Análisis
 
