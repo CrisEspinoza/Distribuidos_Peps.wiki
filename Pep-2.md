@@ -39,4 +39,4 @@ Se realizara una pequeña descripción de las nuevas tecnologías que fueron uti
 ## Referencias
 
 * [1] https://kubernetes.io/es/docs/concepts/overview/what-is-kubernetes/
-* [2] 
+* [2] https://blog.desdelinux.net/docker-hub-aprendiendo-tecnologia-docker/
