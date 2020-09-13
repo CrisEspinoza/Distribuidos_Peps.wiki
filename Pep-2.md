@@ -5,8 +5,10 @@
 Se realizara una pequeña descripción de las nuevas tecnologías que fueron utilizadas dentro de este desarrollo de la Pep.
 
 * ***Kubernetes***: Es una plataforma portable y extensible de código abierto para administrar cargas de trabajo y servicios. Kubernetes facilita la automatización y la configuración declarativa. Tiene un ecosistema grande y en rápido crecimiento. El soporte, las herramientas y los servicios para Kubernetes están ampliamente disponibles. [1] Principalmente, realizaremos una refinición de los conceptos basicos que debemos manejar dentro de kubernetes para tener un entendimiento del procedimiento que se realizara:
-  * Pods:
-  * Nodos:
+
+  * Pods: Es un grupo de uno o más contenedores implementados en un nodo único. Todos los contenedores de un pod comparten la dirección IP, la IPC, el nombre del host y otros recursos. Los pods abstraen la red y el almacenamiento del contenedor subyacente. Esto le permite mover los contenedores por el clúster con mayor facilidad. [5]
+
+  * Nodos: Estas son máquinas realizan las tareas requeridas y asignadas. El master de Kubernetes las controla. [5]
 
 * ***Docker Hub***: Es un servicio proporcionado por Docker para encontrar y compartir imágenes de contenedores en nuestros ordenadores. El mismo, presenta las siguientes características o elementos principales [2]:
   * Repositorios.
@@ -16,9 +18,9 @@ Se realizara una pequeña descripción de las nuevas tecnologías que fueron uti
   * Creaciones.
   * Webhooks.
 
-* ***Rancher***:
+* ***Rancher***: Es una plataforma (PaaS, Platform as a Service) open source que corre en Docker. Permite desplegar aplicaciones en container en cualquier infraestructura en producción, apoyándose en herramientas open source. En la parte de orquestación de containers, implementa varias soluciones pudiendo elegir entre Docker Swarm, Kubernetes o Mesos. [3]
 
-* ***DigitalOcean***:
+* ***DigitalOcean***: Es un proveedor de hospedaje en la nube y que cuenta con opciones superiores a métodos tradicionales. Considerada como una de las 3 mejores del giro a nivel mundial, su principal atractivo consiste en la escalabilidad, lo que te permite contar con más recursos a medida que tu presencia digital se fortalece. [4]
 
 ## Arquitectura
 
@@ -47,3 +49,6 @@ Se realizara una pequeña descripción de las nuevas tecnologías que fueron uti
 
 * [1] https://kubernetes.io/es/docs/concepts/overview/what-is-kubernetes/
 * [2] https://blog.desdelinux.net/docker-hub-aprendiendo-tecnologia-docker/
+* [3] https://blog.mauriciovillagran.uy/2018/Docker-RancherOS-Capitulo1/
+* [4] https://rockcontent.com/es/blog/digital-ocean/
+* [5] https://www.redhat.com/es/topics/containers/what-is-kubernetes#:~:text=Pod%3A%20un%20grupo%20de%20uno,implementados%20en%20un%20nodo%20%C3%BAnico.&text=Kubelet%3A%20este%20servicio%20se%20ejecuta,l%C3%ADnea%20de%20comandos%20de%20Kubernetes.
