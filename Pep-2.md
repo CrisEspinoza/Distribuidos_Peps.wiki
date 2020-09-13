@@ -5,7 +5,13 @@
 Se realizara una pequeña descripción de las nuevas tecnologías que fueron utilizadas dentro de este desarrollo de la Pep.
 
 * ***Kubernetes***:  
-* ***Docker Hub***: 
+* ***Docker Hub***: Es un servicio proporcionado por Docker para encontrar y compartir imágenes de contenedores en nuestros ordenadores. El mismo, presenta las siguientes características o elementos principales:
+***Repositorios
+***Equipos y organizaciones
+***Imágenes oficiales
+***Imágenes de editores
+***Creaciones
+***Webhooks
 
 ## Arquitectura
 
@@ -32,4 +38,5 @@ Se realizara una pequeña descripción de las nuevas tecnologías que fueron uti
 
 ## Referencias
 
-
+* [1] https://kubernetes.io/es/docs/concepts/overview/what-is-kubernetes/
+* [2] 
