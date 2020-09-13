@@ -4,7 +4,10 @@
 
 Se realizara una pequeña descripción de las nuevas tecnologías que fueron utilizadas dentro de este desarrollo de la Pep.
 
-* ***Kubernetes***: Es una plataforma portable y extensible de código abierto para administrar cargas de trabajo y servicios. Kubernetes facilita la automatización y la configuración declarativa. Tiene un ecosistema grande y en rápido crecimiento. El soporte, las herramientas y los servicios para Kubernetes están ampliamente disponibles. [1]
+* ***Kubernetes***: Es una plataforma portable y extensible de código abierto para administrar cargas de trabajo y servicios. Kubernetes facilita la automatización y la configuración declarativa. Tiene un ecosistema grande y en rápido crecimiento. El soporte, las herramientas y los servicios para Kubernetes están ampliamente disponibles. [1] Principalmente, realizaremos una refinición de los conceptos basicos que debemos manejar dentro de kubernetes para tener un entendimiento del procedimiento que se realizara:
+  * Pods:
+  * Nodos:
+
 * ***Docker Hub***: Es un servicio proporcionado por Docker para encontrar y compartir imágenes de contenedores en nuestros ordenadores. El mismo, presenta las siguientes características o elementos principales [2]:
   * Repositorios.
   * Equipos y organizaciones.
@@ -12,6 +15,10 @@ Se realizara una pequeña descripción de las nuevas tecnologías que fueron uti
   * Imágenes de editores.
   * Creaciones.
   * Webhooks.
+
+* ***Rancher***:
+
+* ***DigitalOcean***:
 
 ## Arquitectura
 
