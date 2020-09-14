@@ -45,10 +45,10 @@ Para poder evidenciar la implementación realizada se procede a dejar visualizac
 
 | Características | ¿ Qué significa? | ¿La arquitectura lo contiene? |
 | -------- | -------- | -------- |
-| Disponibilidad de los recursos  |   Facilitar a los usuarios y aplicaciones acceder recursos remotos de manera eficiente, es decir dispone de una disponibilidad de la información garantizada lo cual nos indica que la continuidad del negocio esta resguardada en un 99,99% o bien el porcentaje que proveedor provea | El sistema cuenta con una mayor disponibilidad en comparación con la entrega anterior, debido a la implementación de la tecnología de Kubernetes que se le implemento, ya que esto nos permite preservar de una mayor disponibilidad siempre y cuando contenga en ejecución tres o cinco nodos "etcd" [6], esto se produce ya que si uno de las instancia que contiene la aplicación en ejecución deja de funcionar o bien llega a su maximo de consultas en simultaneo, las demas instancia en ejecución pueden tomar esa responsabilidad y poder responder a la necesidad del negocio en dicho momento, provocando una mayor disponibilidad de los recursos hacia los usuarios.
-| Transparencia de la distribución  | Describe el hecho de esconder procesos y recursos que estén físicamente distribuidos en múltiples computadores. Además, usuarios y aplicaciones solo visualizan un único sistema. Finalmente, para lograr que un sistema distribuido sea transparente este debe contar y cumplir con las siguientes características: Concurrencia, Ubicación, Persistencia , Migración, Acceso, Falla, Re-localización y Réplicas. | Al tener la implementación en un sistema de Kubernetes, podemos asegurar que las distintas instancias del backend que contiene el sistema se encuentra en ejecución en un servidor distinto a donde se depliega la base de datos y el frontend. Esto se produce debido que kubernetes se encarga de desplegar una cantidad de "n" replicaciones del sistema de backend en base a como el contexto del sistema lo necesite, con esto los referimos a que a medida que aumenta las solicitudes al sistema se realiza una mayor cantidad de replicas del sistema para poder satisfacer de mejor manera las necesidades que esta enfrentando, cada una de estas nuevas instancias que aparecen se despliegan en distintos servidores, lo cual nos hace tener una sistema de backend distribuido en red.
-| Apertura | Describe al sistema que ofrece servicios bajo reglas estándar (sintaxis, semántica). Se caracterizan por utilizar Interface Definition Language (IDL), el cual es un lenguaje de especificación de componentes de un sistema, ejemplos de estos son: Advanced Programming Interface (API) o llamadas a procedimientos remotos (RPC) | El sistema mantiene las caracteristicas anteriores para poder cumplir con la apertura del sistema, ya que a pesar de contener mas instancias del sistema, la comunicación se basa en API REST, la cual sigue teniendo la transferencia de información mediante un formato Json, ya sea para cuando se crea un nuevo formulario o se solicita la validación de uno. Lo anterior nos permite mantener la facilidad de poder migrar a otro sistema, ya que las entradas y salidas de los distintos servicios que se tienene se mantiene constante durante el tiempo.
-| Escalabilidad Horizontal y Vertical | Es la propiedad deseable de un sistema que indica su habilidad para reaccionar y adaptarse sin perder calidad, o bien manejar el crecimiento continuo de trabajo de manera fluida, o bien para estar preparado para hacerse más grande sin perder calidad en los servicios ofrecidos. Debemos tener en cuenta que esto se puede realizar de manera Horizontal en donde se aumenta la cantidad de recursos del sistema y en la escalabilidad vertical se tiene que se aumenta la capacidad de los recursos que se tiene actualmente | El sistema actualmente contiene una escalabilidad horizontal, ya que es posible que este al tener un gran volumen de consultas de forma simultanea, puede realizar una replicación o bien abrir mas pods del servicio para poder atender mas consultas de forma concurrente, lo cual nos estaria brindando una escalabilidad de forma horizontal. Por parte, de la escalabilidad vertical tenemos que es posible implementarlo de la forma que tiene implementado el sistema actualmente, ya que sería posible poder aumentar la capacidad de los servidores en los cuales se tiene actualmente alojada la aplicación, sin embargo, esto no programado para que se haga de forma automatica, además se tendría otra consecuencia que aumentaria el valor de mantención del servidor, ya que se tendría que contratar una cantidad mayor de memoria dentro de la instancia.
+| Disponibilidad de los recursos  |   Facilitar a los usuarios y aplicaciones acceder recursos remotos de manera eficiente, es decir dispone de una disponibilidad de la información garantizada lo cual nos indica que la continuidad del negocio esta resguardada en un 99,99% o bien el porcentaje que proveedor provea | El sistema cuenta con una mayor disponibilidad en comparación con la entrega anterior, debido a la implementación de la tecnología de Kubernetes que se le implemento, ya que esto nos permite preservar de una mayor disponibilidad siempre y cuando contenga en ejecución tres o cinco nodos "etcd" [6], esto se produce ya que si uno de las instancia que contiene la aplicación en ejecución deja de funcionar o bien llega a su máximo de consultas en simultaneo, las demás instancia en ejecución pueden tomar esa responsabilidad y poder responder a la necesidad del negocio en dicho momento, provocando una mayor disponibilidad de los recursos hacia los usuarios.
+| Transparencia de la distribución  | Describe el hecho de esconder procesos y recursos que estén físicamente distribuidos en múltiples computadores. Además, usuarios y aplicaciones solo visualizan un único sistema. Finalmente, para lograr que un sistema distribuido sea transparente este debe contar y cumplir con las siguientes características: Concurrencia, Ubicación, Persistencia , Migración, Acceso, Falla, Re-localización y Réplicas. | Al tener la implementación en un sistema de Kubernetes, podemos asegurar que las distintas instancias del backend que contiene el sistema se encuentra en ejecución en un servidor distinto a donde se despliega la base de datos y el frontend. Esto se produce debido que kubernetes se encarga de desplegar una cantidad de "n" replicaciones del sistema de backend en base a como el contexto del sistema lo necesite, con esto los referimos a que a medida que aumenta las solicitudes al sistema se realiza una mayor cantidad de replicas del sistema para poder satisfacer de mejor manera las necesidades que esta enfrentando, cada una de estas nuevas instancias que aparecen se despliegan en distintos servidores, lo cual nos hace tener una sistema de backend distribuido en red.
+| Apertura | Describe al sistema que ofrece servicios bajo reglas estándar (sintaxis, semántica). Se caracterizan por utilizar Interface Definition Language (IDL), el cual es un lenguaje de especificación de componentes de un sistema, ejemplos de estos son: Advanced Programming Interface (API) o llamadas a procedimientos remotos (RPC) | El sistema mantiene las características anteriores para poder cumplir con la apertura del sistema, ya que a pesar de contener mas instancias del sistema, la comunicación se basa en API REST, la cual sigue teniendo la transferencia de información mediante un formato Json, ya sea para cuando se crea un nuevo formulario o se solicita la validación de uno. Lo anterior nos permite mantener la facilidad de poder migrar a otro sistema, ya que las entradas y salidas de los distintos servicios que se poseen se mantiene constante durante el tiempo.
+| Escalabilidad Horizontal y Vertical | Es la propiedad deseable de un sistema que indica su habilidad para reaccionar y adaptarse sin perder calidad, o bien manejar el crecimiento continuo de trabajo de manera fluida, o bien para estar preparado para hacerse más grande sin perder calidad en los servicios ofrecidos. Debemos tener en cuenta que esto se puede realizar de manera Horizontal en donde se aumenta la cantidad de recursos del sistema y en la escalabilidad vertical se tiene que se aumenta la capacidad de los recursos que se tiene actualmente | El sistema actualmente contiene una escalabilidad horizontal, ya que es posible que este al tener un gran volumen de consultas de forma simultanea, puede realizar una replicación o bien abrir mas pods del servicio para poder atender mas consultas de forma concurrente, lo cual nos estaría brindando una escalabilidad de forma horizontal. Por parte, de la escalabilidad vertical tenemos que es posible implementarlo de la forma que tiene implementado el sistema actualmente, ya que sería posible poder aumentar la capacidad de los servidores en los cuales se tiene actualmente alojada la aplicación, sin embargo, esto no programado para que se haga de forma automática, además se tendría otra consecuencia que aumentaría el valor de mantención del servidor, ya que se tendría que contratar una cantidad mayor de memoria dentro de la instancia.
 
 ### Rendimiento
 
@@ -66,9 +66,9 @@ La descripción de los test que se aplican al sistema son los mismos que en la P
 ![](https://i.imgur.com/qxkDWDb.png)
 ![](https://i.imgur.com/VbuSCx4.png)
 
-Los resultados obtenidos fuerón los siguientes: 
+Los resultados obtenidos fueron los siguientes: 
 
-| Codigo   | Cantidad |
+| Código   | Cantidad |
 | -------- | -------- |
 | 200      | 1500     |
 
@@ -78,9 +78,9 @@ Los resultados obtenidos fuerón los siguientes:
 ![](https://i.imgur.com/OiHxmnJ.png)
 ![](https://i.imgur.com/FiobWUc.png)
 
-Los resultados obtenidos fuerón los siguientes: 
+Los resultados obtenidos fueron los siguientes: 
 
-| Codigo   | Cantidad |
+| Código   | Cantidad |
 | -------- | -------- |
 | 200      | 1552     |
 
@@ -89,9 +89,9 @@ Los resultados obtenidos fuerón los siguientes:
 ![](https://i.imgur.com/k8i12t6.png)
 ![](https://i.imgur.com/3j0hazk.png)
 
-Los resultados obtenidos fuerón los siguientes: 
+Los resultados obtenidos fueron los siguientes: 
 
-| Codigo   | Cantidad |
+| Código   | Cantidad |
 | -------- | -------- |
 | 200      | 5127     |
 | EHOSTUNREACH      | 2     |
@@ -104,9 +104,9 @@ Los resultados obtenidos fuerón los siguientes:
 ![](https://i.imgur.com/FdjAzSa.png)
 ![](https://i.imgur.com/7YKVmxB.png)
 
-Los resultados obtenidos fuerón los siguientes: 
+Los resultados obtenidos fueron los siguientes: 
 
-| Codigo   | Cantidad |
+| Código   | Cantidad |
 | -------- | -------- |
 | 200      | 473     |
 
@@ -118,7 +118,8 @@ Los resultados obtenidos fuerón los siguientes:
 ![constante-alta](https://i.imgur.com/2WKqlJv.png)
 ![](https://i.imgur.com/xc8hdI8.png)
 
-| Codigo   | Cantidad |
+Los resultados obtenidos fueron los siguientes: 
+| Código   | Cantidad |
 | -------- | -------- |
 | 200      | 5120     |
 | ETIMEDOUT      | 55     |
@@ -181,8 +182,9 @@ Los resultados obtenidos fuerón los siguientes:
 
 ***Tráfico Aumento***
 
-![](https://i.imgur.com/idSUACv.png)
-![](https://i.imgur.com/nwivmCw.png)
+![Uploading file..._i2rzy89ib]()
+
+![]![](https://i.imgur.com/ZLKrRxo.png))
 
 | Codigo   | Cantidad |
 | -------- | -------- |
@@ -193,15 +195,6 @@ Los resultados obtenidos fuerón los siguientes:
 ![](https://i.imgur.com/Z3pnfHq.png)
 ![](https://i.imgur.com/P7PndLO.png)
 
-
-
-#### Clasificación alta de la validación. 
-
-
-***Tráfico Constante***
-![](https://i.imgur.com/FmhCqhu.png)
-![](https://i.imgur.com/x5WaDIb.png)
-
 | Codigo   | Cantidad |
 | -------- | -------- |
 | 200      | 5096     |
@@ -209,33 +202,56 @@ Los resultados obtenidos fuerón los siguientes:
 | ETIMEDOUT      | 39     |
 | ESOCKETTIMEDOUT      | 53     |
 
+#### Clasificación alta de la validación. 
 
-Aumento
+
+***Tráfico Constante***
+![](https://i.imgur.com/ctogFav.png)
+
+![](https://i.imgur.com/rYtz17Y.png)
+
+
+| Codigo   | Cantidad |
+| -------- | -------- |
+| 200      | 3799     |
+| EHOSTUNREACH      | 1189     |
+
+***Tráfico Aumento***
 
 ![](https://i.imgur.com/4h8OQPH.png)
 ![](https://i.imgur.com/HgF8ijf.png)
 
-200	2482
-
-EHOSTUNREACH	9
-ECONNRESET	6
-ESOCKETTIMEDOUT	3
-
-Disminución
-![](https://i.imgur.com/Mfs2fc9.png)
-![](https://i.imgur.com/MeyeIFu.png)
-
-200	6544
-ECONNREFUSED	2716
-ECONNRESET	28
-ESOCKETTIMEDOUT	1877
-ETIMEDOUT	211
-
-Gradual
+| Codigo   | Cantidad |
+| -------- | -------- |
+| 200      | 6544     |
+| ECONNREFUSED      | 2716     |
+| ECONNRESET      | 28     |
+| ESOCKETTIMEDOUT      | 1877     |
+| ETIMEDOUT      | 211     |
 
 
+***Tráfico  Disminución***
+![](https://i.imgur.com/4AHTZtK.png)
+
+![](https://i.imgur.com/GsZg09H.png)
 
 
+| Codigo   | Cantidad |
+| -------- | -------- |
+| 200      | 6450     |
+| ECONNRESET      | 231     |
+| ESOCKETTIMEDOUT      | 2670     |
+| ETIMEDOUT      | 311     |
+
+
+***Tráfico Gradual***
+
+![](https://i.imgur.com/QTd0kY7.png)
+![](https://i.imgur.com/KkC34lW.png)
+
+| Codigo   | Cantidad |
+| -------- | -------- |
+| 200      | 1542     |
 
 ***Uso de CPU***
 
@@ -271,11 +287,31 @@ Como se puede apreciar el comportamiento el número de usuarios concurrentes en 
 
 ***Analisis de pruebas: Validación de formulario***
 
+El comportamiento en la validación de un permiso con un test de Aumento, es decir, que inicia con pocos usuarios y tiene una subida repentina muestra un comportamiento similar en los usuarios concurrentes que presenta en el sistema, aquellos que están pidiendo datos al mismo tiempo. 
+![](https://i.imgur.com/i0LdaQ1.png)
+*Usuarios concurrentes - Con aumento - Pep 1*
+![](https://i.imgur.com/vl8BS2c.png)
+*Usuarios concurrentes - Con aumento - Pep 2*
+Pero al revisar el comportamiento de los códigos http por segundo respondidos por el sistema, existe un notorio cambio ya que el sistema en el caso de la Pep 2 demoró en comenzar a iniciar la respuesta a las solicitudes, no así el sistema simple de la Pep I que inició la respuesta a las solicitudes una vez encontró el cambio.
+![](https://i.imgur.com/HOdAcOu.png)
+*Códigos HTTP - Con aumento - Pep 1*
+![](https://i.imgur.com/6tNgOj9.png)
+*Códigos HTTP - Con aumento - Pep 2*
 
 
 ## Conclusión
 
+Los objetivos del presente informes fuerón desarrollados con exito, pudiendo obtener la implementación de la tecnologia de Kubernetes a nuestro sistema, en donde pudimos observar el comportamiento que le brinda, con esto nos refirimos a la facilidad de poder escalar el sistema para obtener una mayor disponibilidad de la información.
 
+Con respecto a la conclusión obtenida en la parte número 1 del laboratorio, que nos indicaba que el sistema sufria bajas debido a la gran utilización de la CPU que contenia, la cual se puede observar en la siguiente imagen
+
+![](https://i.imgur.com/JHN1b9o.png)
+
+Sin embargo, mediante la nueva arquitectura aplicada nos permite poder tener un uso de CPU que en ningun momento se ve sobrepasado como si sucedia en la implementación numero 1, sin embargo, esto nos permitio poder observar que no es el unico problema que puede llegar a surguir, ya que en esta ocasión nos vimos limitado por parte de la base de datos que se esta utilizando, ya que contiene un limite acotado de consultas concurrente que puede atender, lo cual provocaba que el sistema no sufra fallas de caida por completo, pero si tener que entregar mensajes de errores de tiempo, que el principal motivo era tener un tiempo fuera de limite esperando la respuesta de la Base de Datos, ya que al tener un gran volumen de usuario de forma concurrente el sistema era capaz de atender a todos su solicitud, pero la base de datos tenia que ir particionando a los usuarios a atender, lo que provocaba que gran parte de ellos tuvieran que informar un error que consistia en no atender su solicitud en un determinado tiempo (Tiempo limite).
+
+Además, el equipo cree que en el caso donde ha empeorado el rendimiento en algunos test se justifica con la distancia que tiene el backend de la base de datos, al estar en otro servidor distinto y no en el mismo donde está desplegado el sistema el tiempo de respuesta se ve empobrecido y también la cantidad de respuestas.
+
+Finalmente, podemos afirmar como equipo de trabajo que esta herramienta permite entregar caracteristicas valiosa a los sistema en un tiempo de desarrollo menor, sin embargo, los costos de implementación para poder contener un sistema que cumpla con los modelos de negocio del proyecto son bastante altos. Sin embargo, tiene la ventaja que se cobra por uso, por ende cuando mantiene un trafico bajo no deberia tener un aumento considerable.
 
 ## Referencias
 
