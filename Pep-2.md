@@ -264,31 +264,31 @@ Los resultados obtenidos fueron los siguientes:
 ![](https://i.imgur.com/KkC34lW.png)
 
 Los resultados obtenidos fueron los siguientes: 
-| Codigo   | Cantidad |
+
+| Código   | Cantidad |
 | -------- | -------- |
 | 200      | 1542     |
 
 ***Uso de CPU***
 
-A continuación, se deja expuesto un grafico que representa el uso de la CPU que se realiza al momento que se estan realizand las pruebas al servidor.
+A continuación, se deja expuesto un gráfico que representa el uso de la CPU que se realiza al momento que se están realizando las pruebas al servidor.
 
 ![](https://i.imgur.com/dsiiTK2.png)
 
-Para realizar un completo analisis en esta sección debemos primero dejar en claro que la totalidad de las CPU que contiene el servidor que se esta ocupando para realizar las pruebas contiene un total de 6, sin embargo, podemos observar que el maximo que se utiliza en el transcurso de las pruebas es un cercano a 2 CPU, acá es donde nos preguntamos ¿Por qué sucede este suceso?, bueno realizando estudios en nuestra investigación nos pudimos dar cuenta que sucede debido a un cuello de botella que se produce con la base de datos que se utiliza, en las secciones seguientes se realizara un analisis mas profundo de este suceso decrito.
-
+Para realizar un completo análisis en esta sección debemos primero dejar en claro que la totalidad de las CPU que contiene el servidor que se esta ocupando para realizar las pruebas contiene un total de 6, sin embargo, podemos observar que el máximo que se utiliza en el transcurso de las pruebas es un cercano a 2 CPU, acá es donde nos preguntamos ¿Por qué sucede este suceso?, bueno realizando estudios en nuestra investigación nos pudimos dar cuenta que sucede debido a un cuello de botella que se produce con la base de datos que se utiliza, en las secciones siguientes se realizara un análisis mas profundo de este suceso descrito.
 
 ## Resultados
 
 Varias cosas han cambiado que proporcionan mejoras en los tópicos de interés de un sistema distribuido, mejoras que en teoría mejoran la tasa de respuesta, disponibilidad, número de consultas en concurrente y otros que proporcionan un mejor sistema resiliente a fallos, con mejor uso de sus recursos y más potente a la hora de proporcionar los servicios que tiene por objetivo disponibilizar. 
-Pero, aún cuando se han implementado mejoras se ha encontrado una limitante que tiene relación con Postgresql ya que al realizar una seria de consultas de formas simultanea tenemos que se produce un cuello de botella proveniente desde las configuraciones internas que contiene Postgresql. En donde, nos dimos cuenta que la cantidad máxima de conexiones simultaneas en base a las caracteristicas de nuestras caracteristicas del servidor es de 100 consultas en simultaneo, en donde esto se puede evidenciar en la siguiente tabla
+Pero, aún cuando se han implementado mejoras se ha encontrado una limitante que tiene relación con Postgresql ya que al realizar una seria de consultas de formas simultanea tenemos que se produce un cuello de botella proveniente desde las configuraciones internas que contiene Postgresql. En donde, nos dimos cuenta que la cantidad máxima de conexiones simultaneas en base a las características de nuestras características del servidor es de 100 consultas en simultaneo, en donde esto se puede evidenciar en la siguiente tabla
 
 ![](https://i.imgur.com/dRp0J8V.png)
 
-Lo cual no provoca que el sistema de todas manera este limitado en responder acorde a la cantidad de solicitud que establece, sin poder aprovechar al maximo las caracteristicas de un sistema distribuidos implementados con la tecnologia de Kubernetes.
+Lo cual no provoca que el sistema de todas manera este limitado en responder acorde a la cantidad de solicitud que establece, sin poder aprovechar al máximo las características de un sistema distribuidos implementados con la tecnología de Kubernetes.
 
-Aunque la base de datos genera un cuello de botella por su capacidad de conexiones en simultáneo, aùn se encuentran diferencias considerables en el comportamiento del sistema al realizar la comparación entre las gráficas obtenidas luego de la ejecución de los test. Como por ejemplo los casos que se exponen en los puntos siguientes:
+Aunque la base de datos genera un cuello de botella por su capacidad de conexiones en simultáneo, aun se encuentran diferencias considerables en el comportamiento del sistema al realizar la comparación entre las gráficas obtenidas luego de la ejecución de los test. Como por ejemplo los casos que se exponen en los puntos siguientes:
 
-***Analisis de pruebas: Creación de formulario***
+***Análisis de pruebas: Creación de formulario***
 
 - Comparación con Medio - Flujo constante: 
 
@@ -300,7 +300,7 @@ Aunque la base de datos genera un cuello de botella por su capacidad de conexion
 
 Como se puede apreciar el comportamiento el número de usuarios concurrentes en el caso de la Pep 2 se ve más controlado, sin cambios repentinos en el flujo de usuarios concurrente, en donde se induce     que el sistema cuenta con más recursos y que no está tan dependiente de la liberación de éstos, por lo tanto le es fácil mantener un flujo constante.
 
-***Analisis de pruebas: Validación de formulario***
+***Análisis de pruebas: Validación de formulario***
 
 El comportamiento en la validación de un permiso con un test de Aumento, es decir, que inicia con pocos usuarios y tiene una subida repentina muestra un comportamiento similar en los usuarios concurrentes que presenta en el sistema, aquellos que están pidiendo datos al mismo tiempo. 
 ![](https://i.imgur.com/i0LdaQ1.png)
@@ -313,20 +313,18 @@ Pero al revisar el comportamiento de los códigos http por segundo respondidos p
 ![](https://i.imgur.com/6tNgOj9.png)
 *Códigos HTTP - Con aumento - Pep 2*
 
-
 ## Conclusión
 
-Los objetivos del presente informes fuerón desarrollados con exito, pudiendo obtener la implementación de la tecnologia de Kubernetes a nuestro sistema, en donde pudimos observar el comportamiento que le brinda, con esto nos refirimos a la facilidad de poder escalar el sistema para obtener una mayor disponibilidad de la información.
-
-Con respecto a la conclusión obtenida en la parte número 1 del laboratorio, que nos indicaba que el sistema sufria bajas debido a la gran utilización de la CPU que contenia, la cual se puede observar en la siguiente imagen
+Los objetivos del presente informes fueron desarrollados con éxito parcialmente, ya que se pudo generar la implementación de la tecnología de Kubernetes a nuestro sistema, en donde pudimos observar el comportamiento que le brinda, con esto nos refiramos a la facilidad de poder escalar el sistema para obtener una mayor disponibilidad de la información, pero por otro lado, ele sistema no mejoró sus métricas e inclusive en algún punto las empeoró debido al problema que se generó con la Base de datos al ocasionar un cuello de botella por las conexiones simultáneas y su dependencia con el tamaño de la Ram. 
+Con respecto a la conclusión obtenida en la parte número 1 del laboratorio, que nos indicaba que el sistema sufría bajas debido a la gran utilización de la CPU que contenía, la cual se puede observar en la siguiente imagen
 
 ![](https://i.imgur.com/JHN1b9o.png)
 
-Sin embargo, mediante la nueva arquitectura aplicada nos permite poder tener un uso de CPU que en ningun momento se ve sobrepasado como si sucedia en la implementación numero 1, sin embargo, esto nos permitio poder observar que no es el unico problema que puede llegar a surguir, ya que en esta ocasión nos vimos limitado por parte de la base de datos que se esta utilizando, ya que contiene un limite acotado de consultas concurrente que puede atender, lo cual provocaba que el sistema no sufra fallas de caida por completo, pero si tener que entregar mensajes de errores de tiempo, que el principal motivo era tener un tiempo fuera de limite esperando la respuesta de la Base de Datos, ya que al tener un gran volumen de usuario de forma concurrente el sistema era capaz de atender a todos su solicitud, pero la base de datos tenia que ir particionando a los usuarios a atender, lo que provocaba que gran parte de ellos tuvieran que informar un error que consistia en no atender su solicitud en un determinado tiempo (Tiempo limite).
+Sin embargo, mediante la nueva arquitectura aplicada nos permite poder tener un uso de CPU que en ningún momento se ve sobrepasado como si sucedía en la implementación numero 1, sin embargo, esto nos permitió poder observar que no es el único problema que puede llegar a surgir, ya que en esta ocasión nos vimos limitado por parte de la base de datos que se esta utilizando, ya que contiene un limite acotado de consultas concurrente que puede atender, lo cual provocaba que el sistema no sufra fallas de caída por completo, pero si tener que entregar mensajes de errores de tiempo, que el principal motivo era tener un tiempo fuera de limite esperando la respuesta de la Base de Datos, ya que al tener un gran volumen de usuario de forma concurrente el sistema era capaz de atender a todos su solicitud, pero la base de datos tenia que ir particionando a los usuarios a atender, lo que provocaba que gran parte de ellos tuvieran que informar un error que consistía en no atender su solicitud en un determinado tiempo (Tiempo limite).
 
 Además, el equipo cree que en el caso donde ha empeorado el rendimiento en algunos test se justifica con la distancia que tiene el backend de la base de datos, al estar en otro servidor distinto y no en el mismo donde está desplegado el sistema el tiempo de respuesta se ve empobrecido y también la cantidad de respuestas.
 
-Finalmente, podemos afirmar como equipo de trabajo que esta herramienta permite entregar caracteristicas valiosa a los sistema en un tiempo de desarrollo menor, sin embargo, los costos de implementación para poder contener un sistema que cumpla con los modelos de negocio del proyecto son bastante altos. Sin embargo, tiene la ventaja que se cobra por uso, por ende cuando mantiene un trafico bajo no deberia tener un aumento considerable.
+Finalmente, podemos afirmar como equipo de trabajo que esta herramienta permite entregar características valiosa a los sistema en un tiempo de desarrollo menor, sin embargo, los costos de implementación para poder contener un sistema que cumpla con los modelos de negocio del proyecto son bastante altos. Sin embargo, tiene la ventaja que se cobra por uso, por ende cuando mantiene un trafico bajo no debería tener un aumento considerable.
 
 ## Referencias
 
