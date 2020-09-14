@@ -23,7 +23,7 @@ Se realizara una pequeña descripción de las nuevas tecnologías que fueron uti
 * ***DigitalOcean***: Es un proveedor de hospedaje en la nube y que cuenta con opciones superiores a métodos tradicionales. Considerada como una de las 3 mejores del giro a nivel mundial, su principal atractivo consiste en la escalabilidad, lo que te permite contar con más recursos a medida que tu presencia digital se fortalece. [4]
 
 ## Arquitectura
-![](https://i.imgur.com/XJgukcl.png)
+![](https://i.imgur.com/fUHaaHG.png)
 
 El despliegue de la soluciòn mantiene el uso de Docker como en la evaluación Pep I pero añadiendo tecnologías que permiten entregar la posibilidad de manejar la escalabilidad de una forma más simple, rápida y confiable. En el diagrama de despliegue expuesto en la figura anterior se destacan las tecnologías utilizadas, que corresponden a:
 
