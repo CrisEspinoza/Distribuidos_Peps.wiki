@@ -4,7 +4,7 @@
 
 Se realizara una pequeña descripción de las nuevas tecnologías que fueron utilizadas dentro de este desarrollo de la Pep.
 
-* ***Kubernetes***: Es una plataforma portable y extensible de código abierto para administrar cargas de trabajo y servicios. Kubernetes facilita la automatización y la configuración declarativa. Tiene un ecosistema grande y en rápido crecimiento. El soporte, las herramientas y los servicios para Kubernetes están ampliamente disponibles. [1] Principalmente, realizaremos una refinición de los conceptos basicos que debemos manejar dentro de kubernetes para tener un entendimiento del procedimiento que se realizara:
+* ***Kubernetes***: Es una plataforma portable y extensible de código abierto para administrar cargas de trabajo y servicios. Kubernetes facilita la automatización y la configuración declarativa. Tiene un ecosistema grande y en rápido crecimiento. El soporte, las herramientas y los servicios para Kubernetes están ampliamente disponibles.[1] Principalmente, realizaremos una refinición de los conceptos basicos que debemos manejar dentro de kubernetes para tener un entendimiento del procedimiento que se realizara:
 
   * Pods: Es un grupo de uno o más contenedores implementados en un nodo único. Todos los contenedores de un pod comparten la dirección IP, la IPC, el nombre del host y otros recursos. Los pods abstraen la red y el almacenamiento del contenedor subyacente. Esto le permite mover los contenedores por el clúster con mayor facilidad. [5]
 
@@ -23,7 +23,15 @@ Se realizara una pequeña descripción de las nuevas tecnologías que fueron uti
 * ***DigitalOcean***: Es un proveedor de hospedaje en la nube y que cuenta con opciones superiores a métodos tradicionales. Considerada como una de las 3 mejores del giro a nivel mundial, su principal atractivo consiste en la escalabilidad, lo que te permite contar con más recursos a medida que tu presencia digital se fortalece. [4]
 
 ## Arquitectura
-![despliege_solucion](https://ibb.co/5BFt3pY)
+![](https://i.imgur.com/VGwFK9L.png)
+
+El despliegue de la soluciòn mantiene el uso de Docker como en la evaluación Pep I pero añadiendo tecnologías que permiten entregar la posibilidad de manejar la escalabilidad de una forma más simple, rápida y confiable. En el diagrama de despliegue expuesto en la figura anterior se destacan las tecnologías utilizadas, que corresponden a:
+
+- Rancher: Utilizado para gestionar el número de nodos, pots y cualquier otra configuración de Kubernetes, se elige esta tecnología gracias a su facilidad de montar ambientes Kubernetes en poco tiempo y con alta confiabilidad, además de que el servidor de Rancher se puede desplegar como contenedor de docker a través de su imagen. 
+- Kubernetes: Utilizado para la administración del clúster de servidores en el cual está desplegado el sistema Api de la aplicación. Útil a la hora de cambiar el número de pods, nodos y varias otras configuraciones que tienen relación con la escalabilidad, disponibilidad y varios otros tópicos que son de interés en un sistema distribuido. 
+- Compute engine - Google Cloud: Utilizado para montar el ambiente de Rancher y Kubernetes 
+- Digital Ocean Api: Utilizado por Rancher para la creación, modificación y eliminación de nodos virtuales. Rancher gestiona todas las las acciones con dichos nodos a través de una API de cliente que se enlaza a la cuenta en donde se facturan los usos.
+- Digital Ocean Droplets: Similar a Compute engine de Google cloud los Droplets son servidores en la nube con ubuntu 16.04 en este caso y su utilización se concentra en mantener la API de la comisaría virtual en cada nodo.
 
 ## Análisis
 
@@ -31,10 +39,12 @@ Se realizara una pequeña descripción de las nuevas tecnologías que fueron uti
 
 | Características | ¿ Qué significa? | ¿La arquitectura lo contiene? |
 | -------- | -------- | -------- |
-| Disponibilidad de los recursos  |   Facilitar a los usuarios y aplicaciones acceder recursos remotos de manera eficiente, es decir dispone de una disponibilidad de la información garantizada lo cual nos indica que la continuidad del negocio esta resguardada en un 99,99% o bien el porcentaje que proveedor provea | 2
-| Transparencia de la distribución  | Describe el hecho de esconder procesos y recursos que estén físicamente distribuidos en múltiples computadores. Además, usuarios y aplicaciones solo visualizan un único sistema. Finalmente, para lograr que un sistema distribuido sea transparente este debe contar y cumplir con las siguientes características: Concurrencia, Ubicación, Persistencia , Migración, Acceso, Falla, Re-localización y Réplicas. | 2
-| Apertura | Describe al sistema que ofrece servicios bajo reglas estándar (sintaxis, semántica). Se caracterizan por utilizar Interface Definition Language (IDL), el cual es un lenguaje de especificación de componentes de un sistema, ejemplos de estos son: Advanced Programming Interface (API) o llamadas a procedimientos remotos (RPC) | 2
-| Escalabilidad Horizontal y Vertical | Es la propiedad deseable de un sistema que indica su habilidad para reaccionar y adaptarse sin perder calidad, o bien manejar el crecimiento continuo de trabajo de manera fluida, o bien para estar preparado para hacerse más grande sin perder calidad en los servicios ofrecidos. Debemos tener en cuenta que esto se puede realizar de manera Horizontal en donde se aumenta la cantidad de recursos del sistema y en la escalabilidad vertical se tiene que se aumenta la capacidad de los recursos que se tiene actualmente | 2
+| Disponibilidad de los recursos  |   Facilitar a los usuarios y aplicaciones acceder recursos remotos de manera eficiente, es decir dispone de una disponibilidad de la información garantizada lo cual nos indica que la continuidad del negocio esta resguardada en un 99,99% o bien el porcentaje que proveedor provea | El sistema cuenta con una mayor disponibilidad en comparación con la entrega anterior, debido a la implementación de la tecnología de Kubernetes que se le implemento, ya que esto nos permite preservar de una mayor disponibilidad siempre y cuando contenga en ejecución tres o cinco nodos "etcd" [6], esto se produce ya que si uno de las instancia que contiene la aplicación en ejecución deja de funcionar o bien llega a su maximo de consultas en simultaneo, las demas instancia en ejecución pueden tomar esa responsabilidad y poder responder a la necesidad del negocio en dicho momento, provocando una mayor disponibilidad de los recursos hacia los usuarios.
+| Transparencia de la distribución  | Describe el hecho de esconder procesos y recursos que estén físicamente distribuidos en múltiples computadores. Además, usuarios y aplicaciones solo visualizan un único sistema. Finalmente, para lograr que un sistema distribuido sea transparente este debe contar y cumplir con las siguientes características: Concurrencia, Ubicación, Persistencia , Migración, Acceso, Falla, Re-localización y Réplicas. | Al tener la implementación en un sistema de Kubernetes, podemos asegurar que las distintas instancias del backend que contiene el sistema se encuentra en ejecución en un servidor distinto a donde se depliega la base de datos y el frontend. Esto se produce debido que kubernetes se encarga de desplegar una cantidad de "n" replicaciones del sistema de backend en base a como el contexto del sistema lo necesite, con esto los referimos a que a medida que aumenta las solicitudes al sistema se realiza una mayor cantidad de replicas del sistema para poder satisfacer de mejor manera las necesidades que esta enfrentando, cada una de estas nuevas instancias que aparecen se despliegan en distintos servidores, lo cual nos hace tener una sistema de backend distribuido en red.
+| Apertura | Describe al sistema que ofrece servicios bajo reglas estándar (sintaxis, semántica). Se caracterizan por utilizar Interface Definition Language (IDL), el cual es un lenguaje de especificación de componentes de un sistema, ejemplos de estos son: Advanced Programming Interface (API) o llamadas a procedimientos remotos (RPC) | El sistema mantiene las caracteristicas anteriores para poder cumplir con la apertura del sistema, ya que a pesar de contener mas instancias del sistema, la comunicación se basa en API REST, la cual sigue teniendo la transferencia de información mediante un formato Json, ya sea para cuando se crea un nuevo formulario o se solicita la validación de uno. Lo anterior nos permite mantener la facilidad de poder migrar a otro sistema, ya que las entradas y salidas de los distintos servicios que se tienene se mantiene constante durante el tiempo.
+| Escalabilidad Horizontal y Vertical | Es la propiedad deseable de un sistema que indica su habilidad para reaccionar y adaptarse sin perder calidad, o bien manejar el crecimiento continuo de trabajo de manera fluida, o bien para estar preparado para hacerse más grande sin perder calidad en los servicios ofrecidos. Debemos tener en cuenta que esto se puede realizar de manera Horizontal en donde se aumenta la cantidad de recursos del sistema y en la escalabilidad vertical se tiene que se aumenta la capacidad de los recursos que se tiene actualmente | El sistema actualmente contiene una escalabilidad horizontal, ya que es posible que este al tener un gran volumen de consultas de forma simultanea, puede realizar una replicación o bien abrir mas pods del servicio para poder atender mas consultas de forma concurrente, lo cual nos estaria brindando una escalabilidad de forma horizontal. Por parte, de la escalabilidad vertical tenemos que es posible implementarlo de la forma que tiene implementado el sistema actualmente, ya que sería posible poder aumentar la capacidad de los servidores en los cuales se tiene actualmente alojada la aplicación, sin embargo, esto no programado para que se haga de forma automatica, además se tendría otra consecuencia que aumentaria el valor de mantención del servidor, ya que se tendría que contratar una cantidad mayor de memoria dentro de la instancia.
+
+
 
 ### Rendimiento
 
@@ -42,7 +52,74 @@ Se realizara una pequeña descripción de las nuevas tecnologías que fueron uti
 
 #### Aplicación de los casos de prueba
 
+**MEDIO**
+
+200	1500
+
+![](https://i.imgur.com/qxkDWDb.png)
+![](https://i.imgur.com/VbuSCx4.png)
+
+
+
+**ALTO**
+![constante-alta](https://i.imgur.com/2WKqlJv.png)
+![](https://i.imgur.com/xc8hdI8.png)
+    "errors": {
+      "ETIMEDOUT": 55,
+      "ESOCKETTIMEDOUT": 201
+    },
+    
+**Aumento-alta**
+![](https://i.imgur.com/DjAGClk.png)
+![](https://i.imgur.com/zEgiJ5V.png)
+    "errors": {
+      "ECONNRESET": 345,
+      "ECONNREFUSED": 36,
+      "ESOCKETTIMEDOUT": 2083,
+      "ETIMEDOUT": 293
+    },
+    
+    
+    200	8591
+**DISMINUYE**
+![](https://i.imgur.com/zQo9nfZ.png)
+![](https://i.imgur.com/L2HSr23.png)
+    "errors": {
+      "ECONNRESET": 157,
+      "ECONNREFUSED": 53,
+      "ETIMEDOUT": 2127,
+      "ESOCKETTIMEDOUT": 6743
+    },
+    
+    
+    
+200	689
+400	1560
+
+**Gradual**
+
+![](https://i.imgur.com/tuWGuY0.png)
+![](https://i.imgur.com/GXollpV.png)
+
+    "errors": {
+      "ETIMEDOUT": 614,
+      "ESOCKETTIMEDOUT": 912
+    },
+    
+200	689
+400	1560
+
+
 ## Resultados
+
+Varias cosas han cambiado que proporcionan mejoras en los tópicos de interés de un sistema distribuido, mejoras que en teoría mejoran la tasa de respuesta, disponibilidad, número de consultas en concurrente y otros que proporcionan un mejor sistema resiliente a fallos, con mejor uso de sus recursos y más potente a la hora de proporcionar los servicios que tiene por objetivo disponibilizar. 
+Pero, aún cuando se han implementado mejoras se ha encontrado una limitante que tiene relación con Postgresql ya que al realizar una seria de consultas de formas simultanea tenemos que se produce un cuello de botella proveniente desde las configuraciones internas que contiene Postgresql. En donde, nos dimos cuenta que la cantidad máxima de conexiones simultaneas en base a las caracteristicas de nuestras caracteristicas del servidor es de 100 consultas en simultaneo, en donde esto se puede evidenciar en la siguiente tabla
+
+![](https://i.imgur.com/dRp0J8V.png)
+
+Lo cual no provoca que el sistema de todas manera este limitado en responder acorde a la cantidad de solicitud que establece, sin poder aprovechar al maximo las caracteristicas de un sistema distribuidos implementados con la tecnologia de Kubernetes.
+
+
 
 ## Conclusión
 
@@ -53,3 +130,4 @@ Se realizara una pequeña descripción de las nuevas tecnologías que fueron uti
 * [3] https://blog.mauriciovillagran.uy/2018/Docker-RancherOS-Capitulo1/
 * [4] https://rockcontent.com/es/blog/digital-ocean/
 * [5] https://www.redhat.com/es/topics/containers/what-is-kubernetes#:~:text=Pod%3A%20un%20grupo%20de%20uno,implementados%20en%20un%20nodo%20%C3%BAnico.&text=Kubelet%3A%20este%20servicio%20se%20ejecuta,l%C3%ADnea%20de%20comandos%20de%20Kubernetes.
+* [6] https://www.digitalocean.com/community/tutorials/how-to-set-up-multi-node-deployments-with-rancher-2-1-kubernetes-and-docker-machine-on-ubuntu-18-04-es
