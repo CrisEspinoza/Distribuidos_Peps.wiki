@@ -23,7 +23,7 @@ Se realizara una pequeña descripción de las nuevas tecnologías que fueron uti
 * ***DigitalOcean***: Es un proveedor de hospedaje en la nube y que cuenta con opciones superiores a métodos tradicionales. Considerada como una de las 3 mejores del giro a nivel mundial, su principal atractivo consiste en la escalabilidad, lo que te permite contar con más recursos a medida que tu presencia digital se fortalece. [4]
 
 ## Arquitectura
-![](https://i.imgur.com/VGwFK9L.png)
+![](https://i.imgur.com/XJgukcl.png)
 
 El despliegue de la soluciòn mantiene el uso de Docker como en la evaluación Pep I pero añadiendo tecnologías que permiten entregar la posibilidad de manejar la escalabilidad de una forma más simple, rápida y confiable. En el diagrama de despliegue expuesto en la figura anterior se destacan las tecnologías utilizadas, que corresponden a:
 
@@ -32,6 +32,12 @@ El despliegue de la soluciòn mantiene el uso de Docker como en la evaluación P
 - Compute engine - Google Cloud: Utilizado para montar el ambiente de Rancher y Kubernetes 
 - Digital Ocean Api: Utilizado por Rancher para la creación, modificación y eliminación de nodos virtuales. Rancher gestiona todas las las acciones con dichos nodos a través de una API de cliente que se enlaza a la cuenta en donde se facturan los usos.
 - Digital Ocean Droplets: Similar a Compute engine de Google cloud los Droplets son servidores en la nube con ubuntu 16.04 en este caso y su utilización se concentra en mantener la API de la comisaría virtual en cada nodo.
+
+Para poder evidenciar la implementación realizada se procede a dejar visualizaciones que indican el correcto funcionamiento del trabajo realizado.
+
+![](https://i.imgur.com/3tkspRZ.png)
+
+![](https://i.imgur.com/mizlaf4.png)
 
 ## Análisis
 
@@ -44,70 +50,200 @@ El despliegue de la soluciòn mantiene el uso de Docker como en la evaluación P
 | Apertura | Describe al sistema que ofrece servicios bajo reglas estándar (sintaxis, semántica). Se caracterizan por utilizar Interface Definition Language (IDL), el cual es un lenguaje de especificación de componentes de un sistema, ejemplos de estos son: Advanced Programming Interface (API) o llamadas a procedimientos remotos (RPC) | El sistema mantiene las caracteristicas anteriores para poder cumplir con la apertura del sistema, ya que a pesar de contener mas instancias del sistema, la comunicación se basa en API REST, la cual sigue teniendo la transferencia de información mediante un formato Json, ya sea para cuando se crea un nuevo formulario o se solicita la validación de uno. Lo anterior nos permite mantener la facilidad de poder migrar a otro sistema, ya que las entradas y salidas de los distintos servicios que se tienene se mantiene constante durante el tiempo.
 | Escalabilidad Horizontal y Vertical | Es la propiedad deseable de un sistema que indica su habilidad para reaccionar y adaptarse sin perder calidad, o bien manejar el crecimiento continuo de trabajo de manera fluida, o bien para estar preparado para hacerse más grande sin perder calidad en los servicios ofrecidos. Debemos tener en cuenta que esto se puede realizar de manera Horizontal en donde se aumenta la cantidad de recursos del sistema y en la escalabilidad vertical se tiene que se aumenta la capacidad de los recursos que se tiene actualmente | El sistema actualmente contiene una escalabilidad horizontal, ya que es posible que este al tener un gran volumen de consultas de forma simultanea, puede realizar una replicación o bien abrir mas pods del servicio para poder atender mas consultas de forma concurrente, lo cual nos estaria brindando una escalabilidad de forma horizontal. Por parte, de la escalabilidad vertical tenemos que es posible implementarlo de la forma que tiene implementado el sistema actualmente, ya que sería posible poder aumentar la capacidad de los servidores en los cuales se tiene actualmente alojada la aplicación, sin embargo, esto no programado para que se haga de forma automatica, además se tendría otra consecuencia que aumentaria el valor de mantención del servidor, ya que se tendría que contratar una cantidad mayor de memoria dentro de la instancia.
 
-
-
 ### Rendimiento
 
 #### Descripción de los test
+La descripción de los test que se aplican al sistema son los mismos que en la PEP 1. Véase en la sección Pep 1.1, donde el link para ingresar es el siguiente: 
 
-#### Aplicación de los casos de prueba
+- Link: https://github.com/CrisEspinoza/Distribuidos_Peps/wiki/Pep-1
 
-**MEDIO**
+#### Aplicación de los casos de prueba: Creación de formulario
 
-200	1500
+**Clasificación de Medio de la creación de un permiso**
+
+***Tráfico Constante***
 
 ![](https://i.imgur.com/qxkDWDb.png)
 ![](https://i.imgur.com/VbuSCx4.png)
 
+Los resultados obtenidos fuerón los siguientes: 
+
+| Codigo   | Cantidad |
+| -------- | -------- |
+| 200      | 1500     |
 
 
-**ALTO**
+***Tráfico Aumento***
+
+![](https://i.imgur.com/OiHxmnJ.png)
+![](https://i.imgur.com/FiobWUc.png)
+
+Los resultados obtenidos fuerón los siguientes: 
+
+| Codigo   | Cantidad |
+| -------- | -------- |
+| 200      | 1552     |
+
+***Tráfico Disminución***
+
+![](https://i.imgur.com/k8i12t6.png)
+![](https://i.imgur.com/3j0hazk.png)
+
+Los resultados obtenidos fuerón los siguientes: 
+
+| Codigo   | Cantidad |
+| -------- | -------- |
+| 200      | 5127     |
+| EHOSTUNREACH      | 2     |
+| ECONNREFUSED      | 511     |
+| ESOCKETTIMEDOUT      | 21     |
+
+
+***Tráfico Gradual***
+
+![](https://i.imgur.com/FdjAzSa.png)
+![](https://i.imgur.com/7YKVmxB.png)
+
+Los resultados obtenidos fuerón los siguientes: 
+
+| Codigo   | Cantidad |
+| -------- | -------- |
+| 200      | 473     |
+
+
+**Clasificación de Alto**
+
+***Tráfico Constante***
+
 ![constante-alta](https://i.imgur.com/2WKqlJv.png)
 ![](https://i.imgur.com/xc8hdI8.png)
-    "errors": {
-      "ETIMEDOUT": 55,
-      "ESOCKETTIMEDOUT": 201
-    },
-    
-**Aumento-alta**
+
+| Codigo   | Cantidad |
+| -------- | -------- |
+| 200      | 5120     |
+| ETIMEDOUT      | 55     |
+| ESOCKETTIMEDOUT      | 201    |
+
+      
+***Tráfico Aumento***
+
 ![](https://i.imgur.com/DjAGClk.png)
 ![](https://i.imgur.com/zEgiJ5V.png)
-    "errors": {
-      "ECONNRESET": 345,
-      "ECONNREFUSED": 36,
-      "ESOCKETTIMEDOUT": 2083,
-      "ETIMEDOUT": 293
-    },
-    
-    
-    200	8591
-**DISMINUYE**
+
+| Codigo   | Cantidad |
+| -------- | -------- |
+| 200      | 8125     |
+| ECONNRESET      | 345     |
+| ECONNREFUSED      | 36    |
+| ESOCKETTIMEDOUT      | 2083    |
+| ETIMEDOUT      | 293    |
+
+
+***Tráfico Disminución***
+
 ![](https://i.imgur.com/zQo9nfZ.png)
 ![](https://i.imgur.com/L2HSr23.png)
-    "errors": {
-      "ECONNRESET": 157,
-      "ECONNREFUSED": 53,
-      "ETIMEDOUT": 2127,
-      "ESOCKETTIMEDOUT": 6743
-    },
-    
-    
-    
-200	689
-400	1560
 
-**Gradual**
+| Codigo   | Cantidad |
+| -------- | -------- |
+| 200      | 689     |
+| 400      | 1560     |
+| ECONNRESET      | 157     |
+| ECONNREFUSED      | 53    |
+| ESOCKETTIMEDOUT      | 6743    |
+| ETIMEDOUT      | 2127    |
+
+
+***Tráfico Gradual***
 
 ![](https://i.imgur.com/tuWGuY0.png)
 ![](https://i.imgur.com/GXollpV.png)
 
-    "errors": {
-      "ETIMEDOUT": 614,
-      "ESOCKETTIMEDOUT": 912
-    },
-    
-200	689
-400	1560
+| Codigo   | Cantidad |
+| -------- | -------- |
+| 200      | 689     |
+| 400      | 1560     |
+| ESOCKETTIMEDOUT      | 912    |
+| ETIMEDOUT      | 614    |
+
+#### Aplicación de los casos de prueba: Validación de unformulario
+
+***Clasificación medio de la validación***
+
+***Tráfico Constante***
+
+![](https://i.imgur.com/SlkBnHe.png)
+![](https://i.imgur.com/RZgl4fS.png)
+
+| Codigo   | Cantidad |
+| -------- | -------- |
+| 200      | 241     |
+
+***Tráfico Aumento***
+
+![](https://i.imgur.com/idSUACv.png)
+![](https://i.imgur.com/nwivmCw.png)
+
+| Codigo   | Cantidad |
+| -------- | -------- |
+| 200      | 4795     |
+| ECONNREFUSED      | 1942     |
+
+***Tráfico Disminución***
+![](https://i.imgur.com/Z3pnfHq.png)
+![](https://i.imgur.com/P7PndLO.png)
+
+
+
+#### Clasificación alta de la validación. 
+
+
+***Tráfico Constante***
+![](https://i.imgur.com/FmhCqhu.png)
+![](https://i.imgur.com/x5WaDIb.png)
+
+| Codigo   | Cantidad |
+| -------- | -------- |
+| 200      | 5096     |
+| ECONNREFUSED      | 449     |
+| ETIMEDOUT      | 39     |
+| ESOCKETTIMEDOUT      | 53     |
+
+
+Aumento
+
+![](https://i.imgur.com/4h8OQPH.png)
+![](https://i.imgur.com/HgF8ijf.png)
+
+200	2482
+
+EHOSTUNREACH	9
+ECONNRESET	6
+ESOCKETTIMEDOUT	3
+
+Disminución
+![](https://i.imgur.com/Mfs2fc9.png)
+![](https://i.imgur.com/MeyeIFu.png)
+
+200	6544
+ECONNREFUSED	2716
+ECONNRESET	28
+ESOCKETTIMEDOUT	1877
+ETIMEDOUT	211
+
+Gradual
+
+
+
+
+
+***Uso de CPU***
+
+A continuación, se deja expuesto un grafico que representa el uso de la CPU que se realiza al momento que se estan realizand las pruebas al servidor.
+
+![](https://i.imgur.com/dsiiTK2.png)
+
+Para realizar un completo analisis en esta sección debemos primero dejar en claro que la totalidad de las CPU que contiene el servidor que se esta ocupando para realizar las pruebas contiene un total de 6, sin embargo, podemos observar que el maximo que se utiliza en el transcurso de las pruebas es un cercano a 2 CPU, acá es donde nos preguntamos ¿Por qué sucede este suceso?, bueno realizando estudios en nuestra investigación nos pudimos dar cuenta que sucede debido a un cuello de botella que se produce con la base de datos que se utiliza, en las secciones seguientes se realizara un analisis mas profundo de este suceso decrito.
 
 
 ## Resultados
@@ -119,9 +255,27 @@ Pero, aún cuando se han implementado mejoras se ha encontrado una limitante que
 
 Lo cual no provoca que el sistema de todas manera este limitado en responder acorde a la cantidad de solicitud que establece, sin poder aprovechar al maximo las caracteristicas de un sistema distribuidos implementados con la tecnologia de Kubernetes.
 
+Aunque la base de datos genera un cuello de botella por su capacidad de conexiones en simultáneo, aùn se encuentran diferencias considerables en el comportamiento del sistema al realizar la comparación entre las gráficas obtenidas luego de la ejecución de los test. Como por ejemplo los casos que se exponen en los puntos siguientes:
+
+***Analisis de pruebas: Creación de formulario***
+
+- Comparación con Medio - Flujo constante: 
+
+**Flujo constante - medio - Pep 1**
+![](https://i.imgur.com/osAs2R0.png)
+
+**Flujo constante - medio - Pep 2**
+![](https://i.imgur.com/c0In1VU.png)
+
+Como se puede apreciar el comportamiento el número de usuarios concurrentes en el caso de la Pep 2 se ve más controlado, sin cambios repentinos en el flujo de usuarios concurrente, en donde se induce     que el sistema cuenta con más recursos y que no está tan dependiente de la liberación de éstos, por lo tanto le es fácil mantener un flujo constante.
+
+***Analisis de pruebas: Validación de formulario***
+
 
 
 ## Conclusión
+
+
 
 ## Referencias
 
