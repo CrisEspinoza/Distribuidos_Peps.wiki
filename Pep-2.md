@@ -119,6 +119,7 @@ Los resultados obtenidos fueron los siguientes:
 ![](https://i.imgur.com/xc8hdI8.png)
 
 Los resultados obtenidos fueron los siguientes: 
+
 | Código   | Cantidad |
 | -------- | -------- |
 | 200      | 5120     |
@@ -131,7 +132,9 @@ Los resultados obtenidos fueron los siguientes:
 ![](https://i.imgur.com/DjAGClk.png)
 ![](https://i.imgur.com/zEgiJ5V.png)
 
-| Codigo   | Cantidad |
+Los resultados obtenidos fueron los siguientes: 
+
+| Código   | Cantidad |
 | -------- | -------- |
 | 200      | 8125     |
 | ECONNRESET      | 345     |
@@ -145,7 +148,9 @@ Los resultados obtenidos fueron los siguientes:
 ![](https://i.imgur.com/zQo9nfZ.png)
 ![](https://i.imgur.com/L2HSr23.png)
 
-| Codigo   | Cantidad |
+Los resultados obtenidos fueron los siguientes: 
+
+| Código   | Cantidad |
 | -------- | -------- |
 | 200      | 689     |
 | 400      | 1560     |
@@ -160,14 +165,16 @@ Los resultados obtenidos fueron los siguientes:
 ![](https://i.imgur.com/tuWGuY0.png)
 ![](https://i.imgur.com/GXollpV.png)
 
-| Codigo   | Cantidad |
+Los resultados obtenidos fueron los siguientes:  
+
+| Código   | Cantidad |
 | -------- | -------- |
 | 200      | 689     |
 | 400      | 1560     |
 | ESOCKETTIMEDOUT      | 912    |
 | ETIMEDOUT      | 614    |
 
-#### Aplicación de los casos de prueba: Validación de unformulario
+#### Aplicación de los casos de prueba: Validación de un formulario
 
 ***Clasificación medio de la validación***
 
@@ -176,7 +183,9 @@ Los resultados obtenidos fueron los siguientes:
 ![](https://i.imgur.com/SlkBnHe.png)
 ![](https://i.imgur.com/RZgl4fS.png)
 
-| Codigo   | Cantidad |
+Los resultados obtenidos fueron los siguientes: 
+
+| Código   | Cantidad |
 | -------- | -------- |
 | 200      | 241     |
 
@@ -186,7 +195,9 @@ Los resultados obtenidos fueron los siguientes:
 
 ![]![](https://i.imgur.com/ZLKrRxo.png))
 
-| Codigo   | Cantidad |
+Los resultados obtenidos fueron los siguientes: 
+
+| Código   | Cantidad |
 | -------- | -------- |
 | 200      | 4795     |
 | ECONNREFUSED      | 1942     |
@@ -195,7 +206,9 @@ Los resultados obtenidos fueron los siguientes:
 ![](https://i.imgur.com/Z3pnfHq.png)
 ![](https://i.imgur.com/P7PndLO.png)
 
-| Codigo   | Cantidad |
+Los resultados obtenidos fueron los siguientes: 
+
+| Código   | Cantidad |
 | -------- | -------- |
 | 200      | 5096     |
 | ECONNREFUSED      | 449     |
@@ -204,14 +217,14 @@ Los resultados obtenidos fueron los siguientes:
 
 #### Clasificación alta de la validación. 
 
-
 ***Tráfico Constante***
 ![](https://i.imgur.com/ctogFav.png)
 
 ![](https://i.imgur.com/rYtz17Y.png)
 
+Los resultados obtenidos fueron los siguientes: 
 
-| Codigo   | Cantidad |
+| Código   | Cantidad |
 | -------- | -------- |
 | 200      | 3799     |
 | EHOSTUNREACH      | 1189     |
@@ -221,7 +234,9 @@ Los resultados obtenidos fueron los siguientes:
 ![](https://i.imgur.com/4h8OQPH.png)
 ![](https://i.imgur.com/HgF8ijf.png)
 
-| Codigo   | Cantidad |
+Los resultados obtenidos fueron los siguientes: 
+
+| Código   | Cantidad |
 | -------- | -------- |
 | 200      | 6544     |
 | ECONNREFUSED      | 2716     |
@@ -229,26 +244,26 @@ Los resultados obtenidos fueron los siguientes:
 | ESOCKETTIMEDOUT      | 1877     |
 | ETIMEDOUT      | 211     |
 
-
 ***Tráfico  Disminución***
 ![](https://i.imgur.com/4AHTZtK.png)
 
 ![](https://i.imgur.com/GsZg09H.png)
 
+Los resultados obtenidos fueron los siguientes: 
 
-| Codigo   | Cantidad |
+| Código   | Cantidad |
 | -------- | -------- |
 | 200      | 6450     |
 | ECONNRESET      | 231     |
 | ESOCKETTIMEDOUT      | 2670     |
 | ETIMEDOUT      | 311     |
 
-
 ***Tráfico Gradual***
 
 ![](https://i.imgur.com/QTd0kY7.png)
 ![](https://i.imgur.com/KkC34lW.png)
 
+Los resultados obtenidos fueron los siguientes: 
 | Codigo   | Cantidad |
 | -------- | -------- |
 | 200      | 1542     |
