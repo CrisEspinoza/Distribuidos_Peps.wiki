@@ -191,9 +191,8 @@ Los resultados obtenidos fueron los siguientes:
 
 ***Tráfico Aumento***
 
-![Uploading file..._i2rzy89ib]()
-
-![]![](https://i.imgur.com/ZLKrRxo.png))
+![](https://i.imgur.com/AFbD7xb.png) 
+![](https://i.imgur.com/ZLKrRxo.png)
 
 Los resultados obtenidos fueron los siguientes: 
 
